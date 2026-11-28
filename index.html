@@ -122,7 +122,7 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--hairli
 .gtrack::-webkit-scrollbar { display: none; }
 .gtrack .thumb { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
 .garrow { position: absolute; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: none; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; padding: 0 0 3px; display: none; }
-.gprev { left: 4px; } .gnext { right: 4px; }
+.gprev { inset-inline-start: 4px; } .gnext { inset-inline-end: 4px; }
 @media (hover: hover) { .garrow { display: block; } }
 .gdots { position: absolute; bottom: 6px; left: 0; right: 0; display: flex; justify-content: center; gap: 5px; pointer-events: none; }
 .gdots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(0,0,0,.25); }
@@ -135,6 +135,7 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--hairli
 #lb img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; will-change: transform; -webkit-user-drag: none; }
 #lbClose { position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,.2); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
 #lbHint { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: #ddd; font-size: 13px; pointer-events: none; }
+.price.ask { color: var(--ink-2); font-weight: 700; font-size: 13px; }
 .size-sel { width: 100%; padding: 8px 10px; font: inherit; font-size: 13px; border: 1px solid var(--hairline); border-radius: 10px; background: #fff; color: var(--ink); min-height: 40px; }
 </style>
 </head>
@@ -199,7 +200,7 @@ function saveCart() { try { localStorage.setItem('asil-cart-v1', JSON.stringify(
 const sel = {};
 const pid = p => p.id || p.code;
 const keyOf = (p, vi) => vi > 0 ? `${pid(p)}~${vi}` : pid(p);
-const priceOf = (p, vi) => p.variants ? p.variants[vi].sale : p.sale;
+const priceOf = (p, vi) => p.unpriced ? 0 : (p.variants ? p.variants[vi].sale : p.sale);
 const sizeOf = (p, vi) => p.variants ? p.variants[vi].label : p.size;
 function cartItems() {
   const out = [];
@@ -207,7 +208,7 @@ function cartItems() {
     const n = p.variants ? p.variants.length : 1;
     for (let vi = 0; vi < n; vi++) {
       const key = keyOf(p, vi), qty = cart[key] || 0;
-      if (qty > 0) out.push({ p, vi, key, qty, price: priceOf(p, vi), size: sizeOf(p, vi) });
+      if (qty > 0 && !p.unpriced) out.push({ p, vi, key, qty, price: priceOf(p, vi), size: sizeOf(p, vi) });
     }
   });
   return out;
@@ -264,11 +265,12 @@ function buildGallery(p) {
     const mk = (cls, txt, dir, label) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'garrow ' + cls; b.textContent = txt; b.setAttribute('aria-label', label);
-      b.onclick = e => { e.stopPropagation(); track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' }); };
+      b.onclick = e => { e.stopPropagation(); const rtl = getComputedStyle(track).direction === 'rtl'; track.scrollBy({ left: dir * (rtl ? -1 : 1) * track.clientWidth, behavior: 'smooth' }); };
       return b;
     };
-    wrap.appendChild(mk('gprev', '‹', -1, 'الصورة السابقة'));
-    wrap.appendChild(mk('gnext', '›', 1, 'الصورة التالية'));
+    const rtl0 = getComputedStyle(document.body).direction === 'rtl';
+    wrap.appendChild(mk('gprev', rtl0 ? '›' : '‹', -1, 'الصورة السابقة'));
+    wrap.appendChild(mk('gnext', rtl0 ? '‹' : '›', 1, 'الصورة التالية'));
     wrap.appendChild(dots);
     track.addEventListener('scroll', () => {
       const i = Math.round(Math.abs(track.scrollLeft) / track.clientWidth);
@@ -300,7 +302,7 @@ function renderGrid() {
       <div class="card-name"></div>
       <div class="card-meta"></div>
       <div class="card-foot">
-        <span class="price"><bdi>${egp(priceOf(p, vi))}</bdi> جنيه</span>
+        ${p.unpriced ? '<span class="price ask"></span>' : `<span class="price"><bdi>${egp(priceOf(p, vi))}</bdi> جنيه</span>`}
         <span class="code">كود <bdi>${p.code}</bdi></span>
       </div>`;
     if (p.n) card.insertBefore(buildGallery(p), card.firstChild);
@@ -318,6 +320,16 @@ function renderGrid() {
       });
       sc.onchange = () => { sel[pid(p)] = Number(sc.value); renderGrid(); };
       card.insertBefore(sc, card.querySelector('.card-foot'));
+    }
+    if (p.unpriced) {
+      const a = document.createElement('a');
+      a.className = 'btn btn-soft add-btn';
+      a.target = '_blank'; a.rel = 'noreferrer';
+      a.textContent = 'السعر عند الطلب';
+      a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`أهلا، عايز أعرف سعر كود ${p.code} - ${p.name}`)}`;
+      card.appendChild(a);
+      grid.appendChild(card);
+      return;
     }
     const btn = document.createElement('button');
     btn.type = 'button';
