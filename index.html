@@ -408,7 +408,7 @@ function renderCart() {
   body.appendChild(hint);
 }
 
-fetch('data.json').then(r => r.json()).then(data => {
+fetch('data.json?v=' + Date.now()).then(r => r.json()).then(data => {
   PRODUCTS = data.products;
   CATEGORIES = data.categories;
   PRODUCTS.forEach(p => { catCounts[p.cat] = (catCounts[p.cat] || 0) + 1; });
