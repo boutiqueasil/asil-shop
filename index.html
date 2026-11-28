@@ -29,6 +29,11 @@ body {
 .wrap { max-width: 1040px; margin: 0 auto; padding: 24px; background: var(--page); min-height: 100vh; }
 @media (min-width: 768px) { .wrap { padding: 36px; } }
 
+.brand { display: flex; align-items: center; gap: 12px; margin: 8px 0 4px; }
+.logo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
+.asil { color: var(--teal-dark); font-weight: 800; letter-spacing: 1px; white-space: nowrap; }
+.brand h1 { margin: 0 !important; }
+.thumb { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #fff; border-radius: 8px; display: block; }
 header h1 { font-size: 30px; font-weight: 800; margin: 8px 0 4px; }
 header .fact { color: var(--teal); font-weight: 700; margin: 0 0 12px; }
 header .intro { color: var(--ink-2); margin: 0 0 20px; max-width: 640px; }
@@ -115,11 +120,10 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--hairli
 <body>
 <div class="wrap">
   <header>
-    <h1>بوتيك أسيل</h1>
+    <div class="brand"><img class="logo" src="logo.jpg" alt="أسيل" width="56" height="56"><h1>بوتيك أسيل <span class="asil">ASIL ❤️❤️</span></h1></div>
     <p class="fact"><span id="prodCount"></span> منتج بالكود والسعر</p>
     <p class="intro">كل منتجات أسيل في مكان واحد: دوّر بالاسم أو الكود، ضيف اللي يعجبك للسلة، وابعت طلبك على واتساب في ثواني.</p>
     <img class="hero" src="hero.jpg" alt="تشكيلة مستحضرات تجميل مرتبة على خلفية بيج دافئة">
-    <p class="hero-note">صورة توضيحية للأجواء، مش صور المنتجات نفسها.</p>
   </header>
 
   <section>
@@ -218,6 +222,7 @@ function renderGrid() {
     const card = document.createElement('div');
     card.className = 'card';
     card.innerHTML = `
+      ${p.img ? `<img class="thumb" loading="lazy" src="${p.img}" alt="">` : ''}
       <div class="card-name"></div>
       <div class="card-meta"></div>
       <div class="card-foot">
