@@ -352,7 +352,7 @@ document.getElementById('lbClose').onclick=close;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 window.addEventListener('resize',()=>{if(lb.classList.contains('on'))fit()});
 lb.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,s*(e.deltaY<0?1.15:1/1.15))},{passive:false});
-lb.addEventListener('pointerdown',e=>{if(e.target.id==='lbClose')return;lb.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=false;
+lb.addEventListener('pointerdown',e=>{if(e.target.id==='lbClose')return;try{lb.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,[e.clientX,e.clientY]);moved=false;
  if(pts.size===2){const [a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1]);}
  last=[e.clientX,e.clientY];downT=e.target;});
 lb.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
