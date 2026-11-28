@@ -493,7 +493,7 @@ function openPdp(p, fromHash) {
 }
 function hidePdp() { document.getElementById('pdp').hidden = true; document.body.style.overflow = ''; pdpP = null; }
 function closePdp() { if (location.hash.startsWith('#p=')) history.back(); else hidePdp(); }
-document.getElementById('pdpBack').onclick = closePdp;
+document.addEventListener('click', e => { if (e.target.closest('#pdpBack')) closePdp(); });
 window.addEventListener('popstate', () => {
   if (location.hash.startsWith('#p=')) { const p = PRODUCTS.find(x => pid(x) === decodeURIComponent(location.hash.slice(3))); if (p) openPdp(p, true); }
   else hidePdp();
