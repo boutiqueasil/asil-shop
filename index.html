@@ -122,6 +122,7 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--hairli
 #lb img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; will-change: transform; -webkit-user-drag: none; }
 #lbClose { position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,.2); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
 #lbHint { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: #ddd; font-size: 13px; pointer-events: none; }
+.size-sel { width: 100%; padding: 8px 10px; font: inherit; font-size: 13px; border: 1px solid var(--hairline); border-radius: 10px; background: #fff; color: var(--ink); min-height: 40px; }
 </style>
 </head>
 <body>
@@ -183,11 +184,26 @@ let cat = ALL, q = '';
 function saveCart() { try { localStorage.setItem('asil-cart-v1', JSON.stringify(cart)); } catch (e) {} }
 
 const cartCount = () => Object.values(cart).reduce((a, b) => a + b, 0);
-const cartTotal = () => PRODUCTS.reduce((s, p) => s + (cart[p.code] || 0) * p.sale, 0);
+const sel = {};
+const keyOf = (p, vi) => vi > 0 ? `${p.code}~${vi}` : p.code;
+const priceOf = (p, vi) => p.variants ? p.variants[vi].sale : p.sale;
+const sizeOf = (p, vi) => p.variants ? p.variants[vi].label : p.size;
+function cartItems() {
+  const out = [];
+  PRODUCTS.forEach(p => {
+    const n = p.variants ? p.variants.length : 1;
+    for (let vi = 0; vi < n; vi++) {
+      const key = keyOf(p, vi), qty = cart[key] || 0;
+      if (qty > 0) out.push({ p, vi, key, qty, price: priceOf(p, vi), size: sizeOf(p, vi) });
+    }
+  });
+  return out;
+}
+const cartTotal = () => cartItems().reduce((s, i) => s + i.qty * i.price, 0);
 
-function add(code) { cart[code] = (cart[code] || 0) + 1; saveCart(); renderGrid(); renderCartBar(); }
-function setQty(code, qty) {
-  if (qty <= 0) delete cart[code]; else cart[code] = qty;
+function add(key) { cart[key] = (cart[key] || 0) + 1; saveCart(); renderGrid(); renderCartBar(); }
+function setQty(key, qty) {
+  if (qty <= 0) delete cart[key]; else cart[key] = qty;
   saveCart(); renderCart(); renderGrid(); renderCartBar();
 }
 
@@ -225,7 +241,8 @@ function renderGrid() {
   emptyBox.hidden = true;
   grid.innerHTML = '';
   list.forEach(p => {
-    const inCart = cart[p.code] || 0;
+    const vi = p.variants ? (sel[p.code] || 0) : 0;
+    const inCart = cart[keyOf(p, vi)] || 0;
     const card = document.createElement('div');
     card.className = 'card';
     card.innerHTML = `
@@ -233,16 +250,29 @@ function renderGrid() {
       <div class="card-name"></div>
       <div class="card-meta"></div>
       <div class="card-foot">
-        <span class="price"><bdi>${egp(p.sale)}</bdi> جنيه</span>
+        <span class="price"><bdi>${egp(priceOf(p, vi))}</bdi> جنيه</span>
         <span class="code">كود <bdi>${p.code}</bdi></span>
       </div>`;
     card.querySelector('.card-name').textContent = p.name;
-    card.querySelector('.card-meta').textContent = [p.size, p.cat].filter(Boolean).join(' • ');
+    card.querySelector('.card-meta').textContent = [p.variants ? null : p.size, p.cat].filter(Boolean).join(' • ');
+    if (p.variants) {
+      const sc = document.createElement('select');
+      sc.className = 'size-sel';
+      sc.setAttribute('aria-label', 'اختار الحجم');
+      p.variants.forEach((v, i) => {
+        const o = document.createElement('option');
+        o.value = i; o.textContent = `${v.label} - ${egp(v.sale)} جنيه`;
+        if (i === vi) o.selected = true;
+        sc.appendChild(o);
+      });
+      sc.onchange = () => { sel[p.code] = Number(sc.value); renderGrid(); };
+      card.insertBefore(sc, card.querySelector('.card-foot'));
+    }
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'btn add-btn ' + (inCart > 0 ? 'btn-soft' : 'btn-primary');
     btn.textContent = inCart > 0 ? `في السلة (${egp(inCart)}) +` : 'أضف للسلة';
-    btn.onclick = () => add(p.code);
+    btn.onclick = () => add(keyOf(p, vi));
     card.appendChild(btn);
     grid.appendChild(card);
   });
@@ -267,8 +297,7 @@ function renderCart() {
   body.innerHTML = '';
   const lines = document.createElement('div');
   lines.className = 'lines';
-  PRODUCTS.filter(p => cart[p.code]).forEach(p => {
-    const qty = cart[p.code];
+  cartItems().forEach(({ p, vi, key, qty, price, size }) => {
     const row = document.createElement('div');
     row.className = 'line';
     row.innerHTML = `
@@ -281,11 +310,11 @@ function renderCart() {
         <span><bdi>${egp(qty)}</bdi></span>
         <button type="button" aria-label="زود الكمية" data-d="1">+</button>
       </div>
-      <span class="line-total"><bdi>${egp(qty * p.sale)}</bdi> ج</span>`;
+      <span class="line-total"><bdi>${egp(qty * price)}</bdi> ج</span>`;
     row.querySelector('.line-name').textContent = p.name;
-    row.querySelector('.line-meta').textContent = `كود ${p.code}${p.size ? ` • ${p.size}` : ''}`;
+    row.querySelector('.line-meta').textContent = `كود ${p.code}${size ? ` • ${size}` : ''}`;
     row.querySelectorAll('.qty button').forEach(b => {
-      b.onclick = () => setQty(p.code, (cart[p.code] || 0) + Number(b.dataset.d));
+      b.onclick = () => setQty(key, (cart[key] || 0) + Number(b.dataset.d));
     });
     lines.appendChild(row);
   });
@@ -304,8 +333,8 @@ function renderCart() {
   wa.target = '_blank';
   wa.rel = 'noreferrer';
   wa.textContent = 'ابعت الطلب على واتساب';
-  const orderLines = PRODUCTS.filter(p => cart[p.code]).map(p =>
-    `كود ${p.code} - ${p.name}${p.size ? ` (${p.size})` : ''} × ${cart[p.code]} = ${cart[p.code] * p.sale} جنيه`);
+  const orderLines = cartItems().map(i =>
+    `كود ${i.p.code} - ${i.p.name}${i.size ? ` (${i.size})` : ''} × ${i.qty} = ${i.qty * i.price} جنيه`);
   const text = `طلب من بوتيك أسيل 🛍\n\n${orderLines.join('\n')}\n\nالمجموع: ${t} جنيه\nتوصيل لأقرب محطة مترو: ${DELIVERY_FEE} جنيه\nالإجمالي: ${t + DELIVERY_FEE} جنيه\n\nالاسم:\nأقرب محطة مترو ليك:`;
   wa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
   body.appendChild(wa);
