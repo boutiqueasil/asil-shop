@@ -136,6 +136,25 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--hairli
 #lbClose { position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,.2); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
 #lbHint { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: #ddd; font-size: 13px; pointer-events: none; }
 .price.ask { color: var(--ink-2); font-weight: 700; font-size: 13px; }
+#pdp { position: fixed; inset: 0; z-index: 500; background: var(--page); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#pdp[hidden] { display: none; }
+.pdp-top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--page); border-bottom: 1px solid var(--hairline); }
+#pdpBack { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hairline); background: transparent; font-size: 22px; cursor: pointer; color: var(--ink); }
+.pdp-brand { font-weight: 800; font-size: 18px; }
+.pdp-body { max-width: 980px; margin: 0 auto; padding: 14px 16px 40px; display: grid; gap: 16px; }
+@media (min-width: 768px) { .pdp-body { grid-template-columns: 1fr 1fr; gap: 32px; padding-top: 28px; } }
+.pdp-body .gtrack .thumb { aspect-ratio: 1 / 1; max-height: 78vh; background: #fff; cursor: zoom-in; }
+.pdp-body .gwrap { background: #fff; border-radius: 12px; }
+.pdp-name { font-size: 22px; font-weight: 800; margin: 0 0 6px; line-height: 1.4; }
+.pdp-price { font-size: 24px; font-weight: 800; color: var(--teal-dark); margin: 0 0 14px; }
+.pdp-label { font-size: 14px; color: var(--ink-2); margin: 14px 0 8px; }
+.pdp-sizes { display: flex; flex-wrap: wrap; gap: 8px; }
+.pdp-size { min-height: 44px; padding: 8px 16px; border-radius: 12px; border: 1px solid var(--hairline); background: transparent; font: inherit; color: var(--ink); cursor: pointer; }
+.pdp-size.on { border: 2px solid var(--ink); font-weight: 800; }
+.pdp-desc { color: var(--ink-2); margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--hairline); }
+.pdp-actions { display: grid; gap: 10px; margin-top: 18px; }
+.pdp-actions .btn { width: 100%; padding: 14px 16px; font-size: 16px; }
+.card.tap { cursor: pointer; }
 .size-sel { width: 100%; padding: 8px 10px; font: inherit; font-size: 13px; border: 1px solid var(--hairline); border-radius: 10px; background: #fff; color: var(--ink); min-height: 40px; }
 </style>
 </head>
@@ -243,7 +262,7 @@ function renderChips() {
 }
 
 const photoList = p => Array.from({ length: p.n || 0 }, (_, i) => i === 0 ? p.code : `${p.code}_${i + 1}`);
-function buildGallery(p) {
+function buildGallery(p, big) {
   const ids = photoList(p), full = ids.map(i => `full/${i}.jpg`);
   const wrap = document.createElement('div');
   wrap.className = 'gwrap';
@@ -252,9 +271,9 @@ function buildGallery(p) {
   ids.forEach((id, i) => {
     const im = document.createElement('img');
     im.className = 'thumb'; im.alt = ''; im.decoding = 'async';
-    if (i === 0) im.loading = 'lazy'; else im.loading = 'lazy';
-    im.src = `img/${id}.jpg`;
-    im.onclick = () => openLightbox(full, i);
+    im.loading = i === 0 && big ? 'eager' : 'lazy';
+    im.src = big ? `full/${id}.jpg` : `img/${id}.jpg`;
+    if (big) im.onclick = () => openLightbox(full, i);
     track.appendChild(im);
   });
   wrap.appendChild(track);
@@ -307,6 +326,8 @@ function renderGrid() {
       </div>`;
     if (p.n) card.insertBefore(buildGallery(p), card.firstChild);
     card.querySelector('.card-name').textContent = p.name;
+    card.classList.add('tap');
+    card.addEventListener('click', e => { if (e.target.closest('.add-btn, select, .garrow, a')) return; openPdp(p); });
     card.querySelector('.card-meta').textContent = [p.variants ? null : p.size, p.cat].filter(Boolean).join(' • ');
     if (p.variants) {
       const sc = document.createElement('select');
@@ -408,12 +429,87 @@ function renderCart() {
   body.appendChild(hint);
 }
 
+
+let pdpP = null;
+function renderPdp() {
+  const p = pdpP; if (!p) return;
+  const body = document.getElementById('pdpBody');
+  const vi = p.variants ? (sel[pid(p)] || 0) : 0;
+  const size = sizeOf(p, vi);
+  body.innerHTML = '';
+  const left = document.createElement('div');
+  if (p.n) left.appendChild(buildGallery(p, true));
+  const right = document.createElement('div');
+  const h = document.createElement('h1'); h.className = 'pdp-name'; h.textContent = p.name; right.appendChild(h);
+  const pr = document.createElement('div'); pr.className = 'pdp-price';
+  pr.innerHTML = p.unpriced ? '' : `<bdi>${egp(priceOf(p, vi))}</bdi> جنيه`;
+  if (p.unpriced) pr.textContent = 'السعر عند الطلب';
+  right.appendChild(pr);
+  if (p.variants) {
+    const l = document.createElement('div'); l.className = 'pdp-label'; l.textContent = 'اختار الحجم'; right.appendChild(l);
+    const row = document.createElement('div'); row.className = 'pdp-sizes';
+    p.variants.forEach((v, i) => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.className = 'pdp-size' + (i === vi ? ' on' : ''); b.textContent = v.label;
+      b.onclick = () => { sel[pid(p)] = i; renderPdp(); renderGrid(); };
+      row.appendChild(b);
+    });
+    right.appendChild(row);
+  }
+  const desc = document.createElement('p'); desc.className = 'pdp-desc';
+  desc.textContent = [p.name, p.variants ? null : size, p.cat].filter(Boolean).join(' • ') + ` • كود ${p.code}`;
+  right.appendChild(desc);
+  const act = document.createElement('div'); act.className = 'pdp-actions';
+  if (p.unpriced) {
+    const a = document.createElement('a'); a.className = 'btn btn-soft'; a.target = '_blank'; a.rel = 'noreferrer';
+    a.textContent = 'السعر عند الطلب';
+    a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`أهلا، عايز أعرف سعر كود ${p.code} - ${p.name}`)}`;
+    act.appendChild(a);
+  } else {
+    const n = cart[keyOf(p, vi)] || 0;
+    const add_ = document.createElement('button'); add_.type = 'button'; add_.className = 'btn btn-primary';
+    add_.textContent = n > 0 ? `أضف تاني (في السلة ${egp(n)})` : 'أضف للسلة';
+    add_.onclick = () => { add(keyOf(p, vi)); renderPdp(); };
+    act.appendChild(add_);
+    if (cartCount() > 0) {
+      const v = document.createElement('button'); v.type = 'button'; v.className = 'btn btn-soft';
+      v.textContent = `عرض السلة (${egp(cartCount())})`;
+      v.onclick = () => { renderCart(); dlg.showModal(); };
+      act.appendChild(v);
+    }
+  }
+  right.appendChild(act);
+  const kids = [left, right];
+  kids.forEach(k => body.appendChild(k));
+}
+function openPdp(p, fromHash) {
+  pdpP = p;
+  const el = document.getElementById('pdp');
+  const was = !el.hidden;
+  renderPdp();
+  el.hidden = false; el.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  if (!fromHash && !was) { try { history.pushState({ pdp: pid(p) }, '', '#p=' + pid(p)); } catch (e) {} }
+}
+function hidePdp() { document.getElementById('pdp').hidden = true; document.body.style.overflow = ''; pdpP = null; }
+function closePdp() { if (location.hash.startsWith('#p=')) history.back(); else hidePdp(); }
+document.getElementById('pdpBack').onclick = closePdp;
+window.addEventListener('popstate', () => {
+  if (location.hash.startsWith('#p=')) { const p = PRODUCTS.find(x => pid(x) === decodeURIComponent(location.hash.slice(3))); if (p) openPdp(p, true); }
+  else hidePdp();
+});
+function openFromHash() {
+  if (!location.hash.startsWith('#p=')) return;
+  const p = PRODUCTS.find(x => pid(x) === decodeURIComponent(location.hash.slice(3)));
+  if (p) openPdp(p, true);
+}
+
 fetch('data.json?v=' + Date.now()).then(r => r.json()).then(data => {
   PRODUCTS = data.products;
   CATEGORIES = data.categories;
   PRODUCTS.forEach(p => { catCounts[p.cat] = (catCounts[p.cat] || 0) + 1; });
   document.getElementById('prodCount').textContent = egp(PRODUCTS.length);
-  renderChips(); renderGrid(); renderCartBar();
+  renderChips(); renderGrid(); renderCartBar(); openFromHash();
 });
 
 document.getElementById('search').addEventListener('input', e => { q = e.target.value; renderGrid(); });
@@ -426,6 +522,10 @@ document.getElementById('openCart').onclick = () => { renderCart(); dlg.showModa
 document.getElementById('closeCart').onclick = () => dlg.close();
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 </script>
+<div id="pdp" hidden>
+  <div class="pdp-top"><button id="pdpBack" type="button" aria-label="رجوع">→</button><span class="pdp-brand">بوتيك أسيل <span class="asil">ASIL ❤️❤️</span></span></div>
+  <div class="pdp-body" id="pdpBody"></div>
+</div>
 <div id="lb" aria-hidden="true"><button id="lbClose" type="button" aria-label="إغلاق">×</button><button id="lbPrev" type="button" aria-label="السابقة">‹</button><button id="lbNext" type="button" aria-label="التالية">›</button><div id="lbCount"></div><img id="lbImg" alt=""><div id="lbHint">اضغط مرتين أو بإصبعين للتكبير</div></div>
 <script>
 (function(){
