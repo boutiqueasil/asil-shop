@@ -115,6 +115,13 @@ dialog::backdrop { background: rgba(37,31,33,.4); }
 .empty { color: var(--ink-2); }
 
 footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--hairline); color: var(--ink-2); font-size: 13px; }
+
+.thumb { cursor: zoom-in; }
+#lb { position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 1000; display: none; touch-action: none; overflow: hidden; user-select: none; -webkit-user-select: none; }
+#lb.on { display: block; }
+#lb img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; will-change: transform; -webkit-user-drag: none; }
+#lbClose { position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,.2); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+#lbHint { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: #ddd; font-size: 13px; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -222,7 +229,7 @@ function renderGrid() {
     const card = document.createElement('div');
     card.className = 'card';
     card.innerHTML = `
-      ${p.img ? `<img class="thumb" loading="lazy" src="${p.img}" alt="">` : ''}
+      ${p.img ? `<img class="thumb" loading="lazy" src="${p.img}" data-full="full/${p.code}.jpg" alt="">` : ''}
       <div class="card-name"></div>
       <div class="card-meta"></div>
       <div class="card-foot">
@@ -326,6 +333,39 @@ const dlg = document.getElementById('cartDlg');
 document.getElementById('openCart').onclick = () => { renderCart(); dlg.showModal(); };
 document.getElementById('closeCart').onclick = () => dlg.close();
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+</script>
+<div id="lb" aria-hidden="true"><button id="lbClose" type="button" aria-label="إغلاق">×</button><img id="lbImg" alt=""><div id="lbHint">اضغط مرتين أو بإصبعين للتكبير</div></div>
+<script>
+(function(){
+const lb=document.getElementById('lb'), im=document.getElementById('lbImg');
+let downT=null,s=1,x=0,y=0,min=1,nw=0,nh=0,pts=new Map(),last=null,pd=0,lastTap=0,moved=false;
+const W=()=>lb.clientWidth,H=()=>lb.clientHeight;
+function clamp(){const w=nw*s,h=nh*s;
+ x = w<=W() ? (W()-w)/2 : Math.min(0,Math.max(W()-w,x));
+ y = h<=H() ? (H()-h)/2 : Math.min(0,Math.max(H()-h,y));}
+function apply(){clamp();im.style.transform=`translate(${x}px,${y}px) scale(${s})`;}
+function fit(){nw=im.naturalWidth;nh=im.naturalHeight;if(!nw)return;min=Math.min(W()/nw,H()/nh);s=min;apply();}
+function zoomAt(cx,cy,ns){ns=Math.max(min,Math.min(min*5,ns));x=cx-(cx-x)*ns/s;y=cy-(cy-y)*ns/s;s=ns;apply();}
+window.openLightbox=function(src){im.style.visibility='hidden';im.onload=()=>{fit();im.style.visibility='visible'};im.src=src;lb.classList.add('on');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(im.complete&&im.naturalWidth){fit();im.style.visibility='visible'}};
+function close(){lb.classList.remove('on');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';im.removeAttribute('src');pts.clear();}
+document.getElementById('lbClose').onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+window.addEventListener('resize',()=>{if(lb.classList.contains('on'))fit()});
+lb.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,s*(e.deltaY<0?1.15:1/1.15))},{passive:false});
+lb.addEventListener('pointerdown',e=>{if(e.target.id==='lbClose')return;lb.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=false;
+ if(pts.size===2){const [a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1]);}
+ last=[e.clientX,e.clientY];downT=e.target;});
+lb.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd>0)zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,s*d/pd);pd=d;moved=true;}
+ else if(pts.size===1){const dx=e.clientX-prev[0],dy=e.clientY-prev[1];if(Math.abs(e.clientX-last[0])+Math.abs(e.clientY-last[1])>6)moved=true;if(s>min*1.01){x+=dx;y+=dy;apply();}}});
+function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
+ if(pts.size===0&&!moved&&e.type==='pointerup'){const t=Date.now();
+  if(t-lastTap<320){zoomAt(e.clientX,e.clientY,s>min*1.05?min:min*2.5);lastTap=0;}
+  else{lastTap=t;setTimeout(()=>{if(lastTap===t&&downT!==im){lastTap=0;close();}},330);}}
+ if(pts.size===1)last=[...pts.values()][0];}
+lb.addEventListener('pointerup',up);lb.addEventListener('pointercancel',up);
+document.getElementById('grid')&&document.getElementById('grid').addEventListener('click',e=>{const t=e.target.closest('.thumb');if(t)openLightbox(t.dataset.full||t.src);});
+})();
 </script>
 </body>
 </html>
