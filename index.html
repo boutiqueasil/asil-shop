@@ -261,9 +261,11 @@ function renderChips() {
   });
 }
 
+let IMGV = '';
+const vq = () => IMGV ? '?v=' + IMGV : '';
 const photoList = p => Array.from({ length: p.n || 0 }, (_, i) => i === 0 ? p.code : `${p.code}_${i + 1}`);
 function buildGallery(p, big) {
-  const ids = photoList(p), full = ids.map(i => `full/${i}.jpg`);
+  const ids = photoList(p), full = ids.map(i => `full/${i}.jpg${vq()}`);
   const wrap = document.createElement('div');
   wrap.className = 'gwrap';
   const track = document.createElement('div');
@@ -272,7 +274,7 @@ function buildGallery(p, big) {
     const im = document.createElement('img');
     im.className = 'thumb'; im.alt = ''; im.decoding = 'async';
     im.loading = i === 0 && big ? 'eager' : 'lazy';
-    im.src = big ? `full/${id}.jpg` : `img/${id}.jpg`;
+    im.src = big ? `full/${id}.jpg${vq()}` : `img/${id}.jpg${vq()}`;
     if (big) im.onclick = () => openLightbox(full, i);
     track.appendChild(im);
   });
@@ -505,6 +507,7 @@ function openFromHash() {
 }
 
 fetch('data.json?v=' + Date.now()).then(r => r.json()).then(data => {
+  IMGV = data.v || '';
   PRODUCTS = data.products;
   CATEGORIES = data.categories;
   PRODUCTS.forEach(p => { catCounts[p.cat] = (catCounts[p.cat] || 0) + 1; });
