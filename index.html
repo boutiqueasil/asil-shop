@@ -277,7 +277,7 @@ function renderChips() {
 
 let IMGV = '';
 const vq = () => IMGV ? '?v=' + IMGV : '';
-const photoList = p => Array.from({ length: p.n || 0 }, (_, i) => i === 0 ? p.code : `${p.code}_${i + 1}`);
+const photoList = p => Array.from({ length: p.n || 0 }, (_, i) => i === 0 ? (p.ph || p.code) : `${p.ph || p.code}_${i + 1}`);
 function buildGallery(p, big) {
   const ids = photoList(p), full = ids.map(i => `full/${i}.jpg${vq()}`);
   const wrap = document.createElement('div');
