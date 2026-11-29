@@ -257,7 +257,7 @@ function filtered() {
   const query = q.trim();
   return PRODUCTS.filter(p =>
     (cat === ALL || p.cat === cat) &&
-    (query === '' || p.name.includes(query) || p.code.includes(query)));
+    (query === '' || p.name.toLowerCase().includes(query.toLowerCase()) || (p.ar || '').includes(query) || p.code.includes(query)));
 }
 
 function renderChips() {
