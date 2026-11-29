@@ -7,7 +7,7 @@
 <meta name="description" content="كل منتجات أسيل في مكان واحد: دوّر بالاسم أو الكود، ضيف اللي يعجبك للسلة، وابعت طلبك على واتساب في ثواني.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 <style>
 :root {
   --ink: #251f21;
@@ -29,12 +29,15 @@ body {
 .wrap { max-width: 1040px; margin: 0 auto; padding: 24px; background: var(--page); min-height: 100vh; }
 @media (min-width: 768px) { .wrap { padding: 36px; } }
 
-.brand { display: flex; align-items: center; gap: 12px; margin: 8px 0 4px; }
+.brand { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 14px 0 10px; text-align: center; }
+.bow { display:block }
+.cover { height: auto; aspect-ratio: 16/9; object-fit: cover; }
+header .intro { text-align:center; margin-left:auto; margin-right:auto }
 .logo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
 .asil { color: var(--teal-dark); font-weight: 800; letter-spacing: 1px; white-space: nowrap; }
 .brand h1 { margin: 0 !important; }
 .thumb { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #fff; border-radius: 8px; display: block; }
-header h1 { font-size: 30px; font-weight: 800; margin: 8px 0 4px; }
+header h1 { font-family: 'Playfair Display', Georgia, serif; letter-spacing: .5px; font-size: 32px; font-weight: 800; margin: 8px 0 4px; }
 header .fact { color: var(--teal); font-weight: 700; margin: 0 0 12px; }
 header .intro { color: var(--ink-2); margin: 0 0 20px; max-width: 640px; }
 
@@ -164,10 +167,9 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--hairli
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><img class="logo" src="logo.jpg" alt="أسيل" width="56" height="56"><h1>بوتيك أسيل <span class="asil">ASIL ❤️❤️</span></h1></div>
-    <p class="fact"><span id="prodCount"></span> منتج بالكود والسعر</p>
+    <img class="hero cover" src="cover.jpg" alt="Boutique Asil - Your Beauty, Our Priority" width="960" height="540">
+    <div class="brand"><svg class="bow" viewBox="0 0 64 40" width="40" height="25" aria-hidden="true"><path d="M32 20C24 6 8 2 4 10c-3 7 6 15 28 10z" fill="#e8a0ad"/><path d="M32 20c8-14 24-18 28-10 3 7-6 15-28 10z" fill="#e8a0ad"/><path d="M32 20C22 28 12 36 8 34c-3-2 4-10 24-14zM32 20c10 8 20 16 24 14 3-2-4-10-24-14z" fill="#d6808f"/><ellipse cx="32" cy="20" rx="6" ry="5.5" fill="#c4647a"/></svg><h1>Boutique Asil</h1></div>
     <p class="intro">كل منتجات أسيل في مكان واحد: دوّر بالاسم أو الكود، ضيف اللي يعجبك للسلة، وابعت طلبك على واتساب في ثواني.</p>
-    <img class="hero" src="hero.jpg" alt="تشكيلة مستحضرات تجميل مرتبة على خلفية بيج دافئة">
   </header>
 
   <section>
@@ -523,7 +525,7 @@ fetch('data.json?v=' + Date.now()).then(r => r.json()).then(data => {
   PRODUCTS = data.products;
   CATEGORIES = data.categories;
   PRODUCTS.forEach(p => { catCounts[p.cat] = (catCounts[p.cat] || 0) + 1; });
-  document.getElementById('prodCount').textContent = egp(PRODUCTS.length);
+  
   renderChips(); renderGrid(); renderCartBar(); openFromHash();
 });
 
@@ -538,7 +540,7 @@ document.getElementById('closeCart').onclick = () => dlg.close();
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 </script>
 <div id="pdp" hidden>
-  <div class="pdp-top"><button id="pdpBack" type="button" aria-label="رجوع">→</button><span class="pdp-brand">بوتيك أسيل <span class="asil">ASIL ❤️❤️</span></span></div>
+  <div class="pdp-top"><button id="pdpBack" type="button" aria-label="رجوع">→</button><span class="pdp-brand">Boutique Asil</span></div>
   <div class="pdp-body" id="pdpBody"></div>
 </div>
 <div id="lb" aria-hidden="true"><button id="lbClose" type="button" aria-label="إغلاق">×</button><button id="lbPrev" type="button" aria-label="السابقة">‹</button><button id="lbNext" type="button" aria-label="التالية">›</button><div id="lbCount"></div><img id="lbImg" alt=""><div id="lbHint">اضغط مرتين أو بإصبعين للتكبير</div></div>
