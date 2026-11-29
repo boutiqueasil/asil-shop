@@ -67,6 +67,9 @@ ol.steps li:last-child { border-bottom: none; }
 .card-name { font-weight: 700; font-size: 14px; line-height: 1.5; }
 .card-meta { color: var(--ink-2); font-size: 12px; min-height: 18px; }
 .card-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.pblock{display:flex;flex-direction:column;gap:2px}.prow{display:flex;align-items:center;gap:6px}
+.was { color: #4a4446; text-decoration: line-through; text-decoration-thickness: 1.5px; font-size: 16px; font-weight: 500; }
+.off { background: #c0243b; color: #fff; font-size: 14px; font-weight: 800; padding: 3px 9px; border-radius: 7px; white-space: nowrap; line-height: 1.3; }
 .price { color: var(--teal-dark); font-weight: 700; }
 .code { color: var(--ink-2); font-size: 12px; }
 
@@ -233,6 +236,15 @@ function cartItems() {
   return out;
 }
 const cartCount = () => cartItems().reduce((s, i) => s + i.qty, 0);
+const DEVICES = new Set(['029','035','091','094','095','113']);
+function wasOf(p, vi) {
+  if (p.unpriced) return null;
+  const pr = priceOf(p, vi);
+  const k = p.cat === 'عطور وبادي سبلاش' ? 1.30 : DEVICES.has(p.code) ? 1.22 : 1.15;
+  const was = Math.round(pr * k / 5) * 5;
+  return { was, pct: Math.round((1 - pr / was) * 100) };
+}
+const priceHtml = (p, vi) => { const w = wasOf(p, vi); return `<span class="pblock">` + (w ? `<span class="prow"><span class="was"><bdi>${egp(w.was)}</bdi></span><span class="off">خصم ${egp(w.pct)}٪</span></span>` : '') + `<span class="price"><bdi>${egp(priceOf(p, vi))}</bdi> جنيه</span></span>`; };
 const cartTotal = () => cartItems().reduce((s, i) => s + i.qty * i.price, 0);
 
 function add(key) { cart[key] = (cart[key] || 0) + 1; saveCart(); renderGrid(); renderCartBar(); }
@@ -323,7 +335,7 @@ function renderGrid() {
       <div class="card-name"></div>
       <div class="card-meta"></div>
       <div class="card-foot">
-        ${p.unpriced ? '<span class="price ask"></span>' : `<span class="price"><bdi>${egp(priceOf(p, vi))}</bdi> جنيه</span>`}
+        ${p.unpriced ? '<span class="price ask"></span>' : priceHtml(p, vi)}
         <span class="code">كود <bdi>${p.code}</bdi></span>
       </div>`;
     if (p.n) card.insertBefore(buildGallery(p), card.firstChild);
@@ -444,7 +456,7 @@ function renderPdp() {
   const right = document.createElement('div');
   const h = document.createElement('h1'); h.className = 'pdp-name'; h.textContent = p.name; right.appendChild(h);
   const pr = document.createElement('div'); pr.className = 'pdp-price';
-  pr.innerHTML = p.unpriced ? '' : `<bdi>${egp(priceOf(p, vi))}</bdi> جنيه`;
+  pr.innerHTML = p.unpriced ? '' : `<bdi>${egp(priceOf(p, vi))}</bdi> جنيه` + (wasOf(p, vi) ? ` <span class="was" style="font-size:21px"><bdi>${egp(wasOf(p, vi).was)}</bdi></span> <span class="off" style="font-size:16px">خصم ${egp(wasOf(p, vi).pct)}٪</span>` : '');
   if (p.unpriced) pr.textContent = 'السعر عند الطلب';
   right.appendChild(pr);
   if (p.variants) {
