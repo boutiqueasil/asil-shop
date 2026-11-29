@@ -169,23 +169,14 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--hairli
   <header>
     <img class="hero cover" src="cover.jpg" alt="Boutique Asil - Your Beauty, Our Priority" width="960" height="540">
     <div class="brand"><svg class="bow" viewBox="0 0 64 40" width="40" height="25" aria-hidden="true"><path d="M32 20C24 6 8 2 4 10c-3 7 6 15 28 10z" fill="#e8a0ad"/><path d="M32 20c8-14 24-18 28-10 3 7-6 15-28 10z" fill="#e8a0ad"/><path d="M32 20C22 28 12 36 8 34c-3-2 4-10 24-14zM32 20c10 8 20 16 24 14 3-2-4-10-24-14z" fill="#d6808f"/><ellipse cx="32" cy="20" rx="6" ry="5.5" fill="#c4647a"/></svg><h1>Boutique Asil</h1></div>
-    <p class="intro">كل منتجات أسيل في مكان واحد: دوّر بالاسم أو الكود، ضيف اللي يعجبك للسلة، وابعت طلبك على واتساب في ثواني.</p>
   </header>
 
-  <section>
-    <h2>إزاي تطلب</h2>
-    <ol class="steps">
-      <li>دوّر بالاسم أو الكود، أو اختار قسم من الأقسام تحت.</li>
-      <li>دوس «أضف للسلة» على كل منتج يعجبك.</li>
-      <li>افتح السلة، راجع طلبك، ودوس «ابعت الطلب على واتساب». هنرد عليك للتأكيد، والتوصيل لأقرب محطة مترو ليك.</li>
-    </ol>
-  </section>
+  
 
   <section>
     <h2>المنتجات</h2>
     <input class="search" id="search" type="search" placeholder="دوّر بالاسم أو الكود" aria-label="دوّر بالاسم أو الكود">
     <div class="chips" id="chips" role="group" aria-label="الأقسام"></div>
-    <p class="count" id="count"></p>
     <div class="grid" id="grid"></div>
     <div class="empty-box" id="emptyBox" hidden>
       <p id="emptyText"></p>
@@ -319,7 +310,7 @@ function renderGrid() {
   const list = filtered();
   const grid = document.getElementById('grid');
   const emptyBox = document.getElementById('emptyBox');
-  document.getElementById('count').textContent = `${egp(list.length)} من ${egp(PRODUCTS.length)} منتج`;
+
   if (list.length === 0) {
     grid.innerHTML = '';
     emptyBox.hidden = false;
