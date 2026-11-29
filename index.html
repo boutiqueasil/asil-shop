@@ -249,7 +249,8 @@ function wasOf(p, vi) {
 const priceHtml = (p, vi) => { const w = wasOf(p, vi); return `<span class="pblock">` + (w ? `<span class="prow"><span class="was"><bdi>${egp(w.was)}</bdi></span><span class="off">خصم ${egp(w.pct)}٪</span></span>` : '') + `<span class="price"><bdi>${egp(priceOf(p, vi))}</bdi> جنيه</span></span>`; };
 const cartTotal = () => cartItems().reduce((s, i) => s + i.qty * i.price, 0);
 
-function add(key) { cart[key] = (cart[key] || 0) + 1; saveCart(); renderGrid(); renderCartBar(); }
+function gc(path, title) { try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path, title: title || path, event: true }); } catch (e) {} }
+function add(key) { gc('add-to-cart/' + String(key).split('~')[0]); cart[key] = (cart[key] || 0) + 1; saveCart(); renderGrid(); renderCartBar(); }
 function setQty(key, qty) {
   if (qty <= 0) delete cart[key]; else cart[key] = qty;
   saveCart(); renderCart(); renderGrid(); renderCartBar();
@@ -499,6 +500,7 @@ function renderPdp() {
   kids.forEach(k => body.appendChild(k));
 }
 function openPdp(p, fromHash) {
+  gc('view-product/' + p.code, p.name);
   pdpP = p;
   const el = document.getElementById('pdp');
   const was = !el.hidden;
@@ -586,5 +588,15 @@ function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
 lb.addEventListener('pointerup',up);lb.addEventListener('pointercancel',up);
 })();
 </script>
+<script>
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+  if (!a) return;
+  let t = ''; try { t = decodeURIComponent(a.href.split('text=')[1] || ''); } catch (x) {}
+  if (t.indexOf('طلب من بوتيك') === 0) gc('order-whatsapp', t.split('\n').length - 0 + ' lines');
+  else { const m = t.match(/كود (\d+)/); gc('ask-price/' + (m ? m[1] : '?')); }
+}, true);
+</script>
+<script data-goatcounter="https://asilboutique.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
