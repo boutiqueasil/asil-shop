@@ -262,7 +262,7 @@ function filtered() {
   const query = q.trim();
   return PRODUCTS.filter(p =>
     (cat === ALL || p.cat === cat) &&
-    (query === '' || p.name.toLowerCase().includes(query.toLowerCase()) || (p.ar || '').includes(query) || p.code.includes(query)));
+    (query === '' || p.name.toLowerCase().includes(query.toLowerCase()) || (p.ar || '').includes(query) || (p.code || '').includes(query)));
 }
 
 function renderChips() {
@@ -341,13 +341,13 @@ function renderGrid() {
       <div class="card-meta"></div>
       <div class="card-foot">
         ${p.unpriced ? '<span class="price ask"></span>' : priceHtml(p, vi)}
-        <span class="code">كود <bdi>${p.code}</bdi></span>
+        ${p.nocode ? '' : `<span class="code">كود <bdi>${p.code}</bdi></span>`}
       </div>`;
     if (p.n) card.insertBefore(buildGallery(p), card.firstChild);
     card.querySelector('.card-name').textContent = p.name;
     card.classList.add('tap');
     card.addEventListener('click', e => { if (e.target.closest('.add-btn, select, .garrow, a')) return; openPdp(p); });
-    card.querySelector('.card-meta').textContent = [p.variants ? null : p.size, p.cat].filter(Boolean).join(' • ');
+    card.querySelector('.card-meta').textContent = p.nocode ? '' : [p.variants ? null : p.size, p.cat].filter(Boolean).join(' • ');
     if (p.variants) {
       const sc = document.createElement('select');
       sc.className = 'size-sel';
@@ -415,7 +415,7 @@ function renderCart() {
       </div>
       <span class="line-total"><bdi>${egp(qty * price)}</bdi> ج</span>`;
     row.querySelector('.line-name').textContent = p.name;
-    row.querySelector('.line-meta').textContent = `كود ${p.code}${size ? ` • ${size}` : ''}`;
+    row.querySelector('.line-meta').textContent = (p.nocode ? (size || '') : `كود ${p.code}${size ? ` • ${size}` : ''}`);
     row.querySelectorAll('.qty button').forEach(b => {
       b.onclick = () => setQty(key, (cart[key] || 0) + Number(b.dataset.d));
     });
@@ -437,7 +437,7 @@ function renderCart() {
   wa.rel = 'noreferrer';
   wa.textContent = 'ابعت الطلب على واتساب';
   const orderLines = cartItems().map(i =>
-    `كود ${i.p.code} - ${i.p.name}${i.size ? ` (${i.size})` : ''} × ${i.qty} = ${i.qty * i.price} جنيه`);
+    `${i.p.nocode ? '' : `كود ${i.p.code} - `}${i.p.name}${i.size ? ` (${i.size})` : ''} × ${i.qty} = ${i.qty * i.price} جنيه`);
   const text = `طلب من بوتيك أسيل 🛍\n\n${orderLines.join('\n')}\n\nالمجموع: ${t} جنيه\nتوصيل لأقرب محطة مترو: ${DELIVERY_FEE} جنيه\nالإجمالي: ${t + DELIVERY_FEE} جنيه\n\nالاسم:\nأقرب محطة مترو ليك:`;
   wa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
   body.appendChild(wa);
@@ -476,8 +476,15 @@ function renderPdp() {
     right.appendChild(row);
   }
   const desc = document.createElement('p'); desc.className = 'pdp-desc';
+  if (p.contents) {
+    const l = document.createElement('div'); l.className = 'pdp-label'; l.textContent = 'محتويات البوكس'; right.appendChild(l);
+    const ul = document.createElement('ul'); ul.className = 'pdp-desc';
+    p.contents.forEach(c => { const li = document.createElement('li'); li.textContent = c; ul.appendChild(li); });
+    right.appendChild(ul);
+  } else {
   desc.textContent = [p.name, p.variants ? null : size, p.cat].filter(Boolean).join(' • ') + ` • كود ${p.code}`;
   right.appendChild(desc);
+  }
   const act = document.createElement('div'); act.className = 'pdp-actions';
   if (p.unpriced) {
     const a = document.createElement('a'); a.className = 'btn btn-soft'; a.target = '_blank'; a.rel = 'noreferrer';
@@ -502,7 +509,7 @@ function renderPdp() {
   kids.forEach(k => body.appendChild(k));
 }
 function openPdp(p, fromHash) {
-  gc('view-product/' + p.code, p.name);
+  gc('view-product/' + pid(p), p.name);
   pdpP = p;
   const el = document.getElementById('pdp');
   const was = !el.hidden;
