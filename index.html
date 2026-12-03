@@ -476,7 +476,11 @@ function renderPdp() {
     right.appendChild(row);
   }
   const desc = document.createElement('p'); desc.className = 'pdp-desc';
-  if (p.contents) {
+  if (p.desc) {
+    const dp = document.createElement('p'); dp.className = 'pdp-desc';
+    p.desc.forEach((t, i) => { if (i) dp.appendChild(document.createElement('br')); dp.appendChild(document.createTextNode(t)); });
+    right.appendChild(dp);
+  } else if (p.contents) {
     const l = document.createElement('div'); l.className = 'pdp-label'; l.textContent = 'محتويات البوكس'; right.appendChild(l);
     const ul = document.createElement('ul'); ul.className = 'pdp-desc';
     p.contents.forEach(c => { const li = document.createElement('li'); li.textContent = c; ul.appendChild(li); });
