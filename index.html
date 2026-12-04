@@ -176,7 +176,23 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--hairli
 .pdp-actions .btn { width: 100%; padding: 14px 16px; font-size: 16px; }
 .card.tap { cursor: pointer; }
 .size-sel { width: 100%; padding: 8px 10px; font: inherit; font-size: 13px; border: 1px solid var(--hairline); border-radius: 10px; background: #fff; color: var(--ink); min-height: 40px; }
+
+.about p { color: var(--ink-2); margin: 0 0 10px; }
+.about .brandline { color: var(--teal-dark); font-weight: 700; }
+dl.faq { margin: 0; }
+dl.faq dt { font-weight: 700; margin: 14px 0 4px; }
+dl.faq dd { margin: 0 0 10px; color: var(--ink-2); }
+details.catlist { margin-top: 14px; border-top: 1px solid var(--hairline); padding-top: 12px; }
+details.catlist summary { cursor: pointer; font-weight: 700; color: var(--teal-dark); }
+.catgroup { margin: 16px 0 0; }
+.catgroup h3 { font-size: 16px; font-weight: 800; margin: 0 0 6px; color: var(--ink); }
+.catgroup ul { margin: 0; padding: 0; list-style: none; columns: 1; }
+@media (min-width: 640px) { .catgroup ul { columns: 2; column-gap: 24px; } }
+.catgroup li { font-size: 13px; color: var(--ink-2); padding: 3px 0; break-inside: avoid; }
+.catgroup a { color: var(--ink-2); text-decoration: none; }
+.catgroup a:hover { color: var(--teal-dark); text-decoration: underline; }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "إزاي أطلب من بوتيك أسيل؟", "acceptedAnswer": {"@type": "Answer", "text": "دوّر على المنتج بالاسم أو بالكود، دوس «أضف للسلة»، وبعدين افتح السلة وابعت طلبك على واتساب. بنرد عليك نأكد الطلب وميعاده."}}, {"@type": "Question", "name": "التوصيل بكام وبيوصل فين؟", "acceptedAnswer": {"@type": "Answer", "text": "التوصيل بـ ٤٠ جنيه، وبيوصلك لأقرب محطة مترو ليك."}}, {"@type": "Question", "name": "في دفع على الموقع؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ، مفيش دفع من الموقع. الطلب والدفع بيتظبطوا معانا على واتساب."}}, {"@type": "Question", "name": "الكود إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "كل منتج في البوتيك له كود زي 175 أو 191. لو شفت كود في بوست أو ستوري، اكتبه في خانة البحث وهتلاقي المنتج على طول."}}, {"@type": "Question", "name": "عندكم بوكسات هدايا؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، عندنا بوكسات هدايا جاهزة فيها أكتر من حاجة، وممكن تختارها من قسم «بوكسات وهدايا»."}}]}</script>
 </head>
 <body>
 <noscript><h2>بوتيك أسيل | Boutique Asil</h2><p>بوتيك أسيل (BoutiQue aSiL): ميكب، عناية بالبشرة والشعر والجسم، عطور وبادي سبلاش وبوكسات هدايا. اختاري بالاسم أو الكود واطلبي أونلاين على واتساب.</p><p>الأقسام: بوكسات وهدايا، عناية بالجسم، عطور وبادي سبلاش، بلاشر وهايلايتر، اي شادو، حواجب، عناية بالقدم، باليت ميكب، شفاه وتنت، عناية بالشعر، عناية بالبشرة، عناية بالفم، ايلاينر وكحل، إزالة الشعر، فرش وأدوات ميكب، فاونديشن وكونسيلر، ماسكرا ورموش، برايمر وبودرة، منظمات وشنط.</p></noscript>
@@ -185,6 +201,13 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--hairli
     <img class="hero cover" src="cover.jpg" alt="Boutique Asil - Your Beauty, Our Priority" width="960" height="540">
     <div class="brand"><svg class="bow" viewBox="0 0 64 40" width="40" height="25" aria-hidden="true"><path d="M32 20C24 6 8 2 4 10c-3 7 6 15 28 10z" fill="#e8a0ad"/><path d="M32 20c8-14 24-18 28-10 3 7-6 15-28 10z" fill="#e8a0ad"/><path d="M32 20C22 28 12 36 8 34c-3-2 4-10 24-14zM32 20c10 8 20 16 24 14 3-2-4-10-24-14z" fill="#d6808f"/><ellipse cx="32" cy="20" rx="6" ry="5.5" fill="#c4647a"/></svg><h1>Boutique Asil</h1></div>
   </header>
+
+  <section class="about">
+    <h2>بوتيك أسيل — BoutiQue aSiL</h2>
+    <p>بوتيك أسيل بوتيك مستحضرات تجميل وعناية في مصر. عندنا ميكب للوش والعين والشفايف، وعناية بالبشرة والشعر والجسم، وعطور وبادي سبلاش، وفرش وأدوات ميكب، ومنظمات وشنط، وكمان بوكسات هدايا جاهزة.</p>
+    <p>كل منتج في البوتيك له كود، وتقدر توصله بالكود أو باسمه، وتشوف صوره وسعره قبل ما تطلب. بننزل كل جديد أول بأول على قناتنا على تليجرام <a href="https://t.me/BoutiQueasia" target="_blank" rel="noopener">@BoutiQueasia</a>، والطلب كله بيتم على واتساب والتوصيل لأقرب محطة مترو ليك.</p>
+    <p class="brandline">Boutique Asil — Your Beauty, Our Priority</p>
+  </section>
 
   <section>
     <h2>إزاي تطلب</h2>
@@ -212,6 +235,323 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--hairli
     </div>
   </section>
 
+
+  <section>
+    <h2>أسئلة بتتكرر عن بوتيك أسيل</h2>
+    <dl class="faq">
+      <dt>إزاي أطلب من بوتيك أسيل؟</dt>
+      <dd>دوّر على المنتج بالاسم أو بالكود، دوس «أضف للسلة»، وبعدين افتح السلة وابعت طلبك على واتساب. بنرد عليك نأكد الطلب وميعاده.</dd>
+      <dt>التوصيل بكام وبيوصل فين؟</dt>
+      <dd>التوصيل بـ ٤٠ جنيه، وبيوصلك لأقرب محطة مترو ليك.</dd>
+      <dt>في دفع على الموقع؟</dt>
+      <dd>لأ، مفيش دفع من الموقع. الطلب والدفع بيتظبطوا معانا على واتساب.</dd>
+      <dt>الكود إيه؟</dt>
+      <dd>كل منتج في البوتيك له كود زي 175 أو 191. لو شفت كود في بوست أو ستوري، اكتبه في خانة البحث وهتلاقي المنتج على طول.</dd>
+      <dt>عندكم بوكسات هدايا؟</dt>
+      <dd>أيوه، عندنا بوكسات هدايا جاهزة فيها أكتر من حاجة، وممكن تختارها من قسم «بوكسات وهدايا».</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>كل منتجات بوتيك أسيل بالاسم والكود</h2>
+    <p style="color:var(--ink-2);margin:0 0 6px">القايمة دي فيها كل المنتجات اللي في البوتيك بالاسم والكود. دوس على أي اسم تفتح صفحته وتشوف صوره وسعره.</p>
+    <details class="catlist">
+      <summary>افتح القايمة (198 منتج)</summary>
+      <div class="catgroup">
+        <h3>بوكسات وهدايا</h3>
+        <ul>
+          <li><a href="#p=box1">بوكس العناية والدلع</a></li>
+          <li><a href="#p=box2">بوكس العناية الجاهز</a></li>
+          <li><a href="#p=box3">بوكس بنت المغرب</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>عناية بالجسم</h3>
+        <ul>
+          <li><a href="#p=001">زيت جسم MW — كود 001</a></li>
+          <li><a href="#p=008">تروبلانا طمي أحمر مغربي — كود 008</a></li>
+          <li><a href="#p=009">تروبلانا سدر مغربي — كود 009</a></li>
+          <li><a href="#p=010">تروبلانا تبريمة مغربية — كود 010</a></li>
+          <li><a href="#p=011">تروبلانا حنة بيضاء ملكية — كود 011</a></li>
+          <li><a href="#p=012">تروبلانا مجموعة صابون للبكيني — كود 012</a></li>
+          <li><a href="#p=015">كيريل ليفة حمام مغربي — كود 015</a></li>
+          <li><a href="#p=017">كيريل بادي سكراب — كود 017</a></li>
+          <li><a href="#p=018">دوف Dove صابون — كود 018</a></li>
+          <li><a href="#p=019">ستارفيل غسول وايتنج — كود 019</a></li>
+          <li><a href="#p=020">Acti-White بادي ميلك 2in1 — كود 020</a></li>
+          <li><a href="#p=022">Bodylicious بادي لوشن — كود 022</a></li>
+          <li><a href="#p=024">STATUS شاور جل آيس كريم — كود 024</a></li>
+          <li><a href="#p=028">بكيني باتر المرادى — كود 028</a></li>
+          <li><a href="#p=045">TALA شاور — كود 045</a></li>
+          <li><a href="#p=056">حليب الإمارات ملح — كود 056</a></li>
+          <li><a href="#p=061">ايفا سكين كير اسكراب جسم — كود 061</a></li>
+          <li><a href="#p=074">ميني بكيني باتر — كود 074</a></li>
+          <li><a href="#p=075">تروبلانا حنة مغربية — كود 075</a></li>
+          <li><a href="#p=093">كوكو زيت بودي اويل — كود 093</a></li>
+          <li><a href="#p=106">Soap & Glory جلافز — كود 106</a></li>
+          <li><a href="#p=123">صابون Bio Soft المعطر — كود 123</a></li>
+          <li><a href="#p=131">بايو سوفت صابونة بكيني واندر ارم — كود 131</a></li>
+          <li><a href="#p=148">انشانتر بودرة — كود 148</a></li>
+          <li><a href="#p=149">Enchanteur بادي لوشن — كود 149</a></li>
+          <li><a href="#p=185">Misspinky Peachy Body Powder 300g — كود 185</a></li>
+          <li><a href="#p=186">حمام مغربي صفاء غنيم - صابون + طمي + ليفة — كود 186</a></li>
+          <li><a href="#p=191">شاي الأنوثة التركي 150 جم — كود 191</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>عطور وبادي سبلاش</h3>
+        <ul>
+          <li><a href="#p=002">Assaf Arrogate Collection 30ml — كود 002</a></li>
+          <li><a href="#p=003">Ibraq 30ml — كود 003</a></li>
+          <li><a href="#p=023">Elegante Spray — كود 023</a></li>
+          <li><a href="#p=027">Wheel Odyssey - Armaf — كود 027</a></li>
+          <li><a href="#p=030">The Body Shop Body Splash — كود 030</a></li>
+          <li><a href="#p=036">Rare Pearls — كود 036</a></li>
+          <li><a href="#p=037">Rare Gold — كود 037</a></li>
+          <li><a href="#p=038">Perfume Outlet 200ml — كود 038</a></li>
+          <li><a href="#p=039">Afnan 9pm Night Out — كود 039</a></li>
+          <li><a href="#p=040">Troplana Pheromone Oil — كود 040</a></li>
+          <li><a href="#p=042">Khamrah Dukhan — كود 042</a></li>
+          <li><a href="#p=043">Rebel Enable Assaf — كود 043</a></li>
+          <li><a href="#p=044">Frankel Beach Afternoon Assaf — كود 044</a></li>
+          <li><a href="#p=064">Eva Senses Body Splash Mini — كود 064</a></li>
+          <li><a href="#p=065">Mood Body Splash — كود 065</a></li>
+          <li><a href="#p=072">Hey Pheromones — كود 072</a></li>
+          <li><a href="#p=073">Tala VIP Home Spray 500ml — كود 073</a></li>
+          <li><a href="#p=076">Eva Senses Body Serum — كود 076</a></li>
+          <li><a href="#p=077">Laverne Mukhammariya Hair & Body 230ml — كود 077</a></li>
+          <li><a href="#p=078">Don Roll-On 6ml — كود 078</a></li>
+          <li><a href="#p=110">Marshmallow Blush — كود 110</a></li>
+          <li><a href="#p=129">Marshmallow Blush + Butterfly — كود 129</a></li>
+          <li><a href="#p=133">Ibraq Musk Set — كود 133</a></li>
+          <li><a href="#p=135">Perfume Tester 30ml — كود 135</a></li>
+          <li><a href="#p=137">Ibrahim Al Qurashi IBRAQ Musk 50ml — كود 137</a></li>
+          <li><a href="#p=138">IBRAQ Musk 100ml — كود 138</a></li>
+          <li><a href="#p=139">IBRAQ Musk Set — كود 139</a></li>
+          <li><a href="#p=153">Lattafa Angham 100ml — كود 153</a></li>
+          <li><a href="#p=154">Lattafa Eclaire — كود 154</a></li>
+          <li><a href="#p=155">Lattafa Khamrah Dukhan 100ml — كود 155</a></li>
+          <li><a href="#p=156">LADY DKHOON LONDON 75ml — كود 156</a></li>
+          <li><a href="#p=163">Mancera Roses Vanille 120ml — كود 163</a></li>
+          <li><a href="#p=164">Pink Queen by Assaf 30ml — كود 164</a></li>
+          <li><a href="#p=165">Valentino Donna 30ml — كود 165</a></li>
+          <li><a href="#p=167">Georgina Sense - Laverne 30ml — كود 167</a></li>
+          <li><a href="#p=170">Ameerat Al Arab 100ml — كود 170</a></li>
+          <li><a href="#p=171">YARA ELIXIR 100ml — كود 171</a></li>
+          <li><a href="#p=172">Musamam Black Intense — كود 172</a></li>
+          <li><a href="#p=173">Rave Now — كود 173</a></li>
+          <li><a href="#p=174">Million Gold For Her — كود 174</a></li>
+          <li><a href="#p=175">Versace Eros Energy 100ml — كود 175</a></li>
+          <li><a href="#p=176">Bodylicious Body Splash 217ml — كود 176</a></li>
+          <li><a href="#p=177">Ever Pure Mist 236ml — كود 177</a></li>
+          <li><a href="#p=181">Gold Tears Dukhoon — كود 181</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>بلاشر وهايلايتر</h3>
+        <ul>
+          <li><a href="#p=004">جولد بيوتي هايلايتر — كود 004</a></li>
+          <li><a href="#p=032">شيجلام باليت بلاشر Diamond 6 لون — كود 032</a></li>
+          <li><a href="#p=071">لاست لوك باليت كنتور وبلاشر — كود 071</a></li>
+          <li><a href="#p=096">جولد بيوتي هايلايتر ليكويد — كود 096</a></li>
+          <li><a href="#p=098">سيبال بلاشر بودر — كود 098</a></li>
+          <li><a href="#p=121">روز بيري بلاشر حجري — كود 121</a></li>
+          <li><a href="#p=128">مايت سينما بلاشر ستيك شيمر — كود 128</a></li>
+          <li><a href="#p=132">L.A. Girl هايلايتر Sunkissed — كود 132</a></li>
+          <li><a href="#p=141">شيجلام قلم Freckle & Flush 2×1 — كود 141</a></li>
+          <li><a href="#p=143">شيجلام بلاشر ستيك بتري بليس — كود 143</a></li>
+          <li><a href="#p=157">روز جولد بلاشر — كود 157</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>اي شادو</h3>
+        <ul>
+          <li><a href="#p=005">باليت شادو كارلا روز 32 لون — كود 005</a></li>
+          <li><a href="#p=033">لارين باليت ايشادو 48 لون — كود 033</a></li>
+          <li><a href="#p=034">روز بيري ايشادو 15 لون — كود 034</a></li>
+          <li><a href="#p=119">ايشادو روز جولد — كود 119</a></li>
+          <li><a href="#p=124">مايت سينما شادو 56 لون — كود 124</a></li>
+          <li><a href="#p=125">لاست لوك شادو 20 لون — كود 125</a></li>
+          <li><a href="#p=127">ايشادو روز جولد — كود 127</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>حواجب</h3>
+        <ul>
+          <li><a href="#p=006">Go2Be واكس حواجب — كود 006</a></li>
+          <li><a href="#p=063">روز بيري قلم حواجب دابل — كود 063</a></li>
+          <li><a href="#p=083">ماسكرا تثبيت حواجب وبيبي هير — كود 083</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>عناية بالقدم</h3>
+        <ul>
+          <li><a href="#p=007">طقم العناية بالقدم Foot Magic - AK — كود 007</a></li>
+          <li><a href="#p=046">طقم بادكير — كود 046</a></li>
+          <li><a href="#p=105">ماسك القدم الكوري — كود 105</a></li>
+          <li><a href="#p=109">شراب سيليكون طبي — كود 109</a></li>
+          <li><a href="#p=112">فلوليس مبرد للقدم — كود 112</a></li>
+          <li><a href="#p=169">بخاخ مزيل روائح الأحذية والجوارب بتقنية أيونات — كود 169</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>باليت ميكب</h3>
+        <ul>
+          <li><a href="#p=013">روز بيري كتاب ميكب — كود 013</a></li>
+          <li><a href="#p=126">بيبي روز باليت — كود 126</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>شفاه وتنت</h3>
+        <ul>
+          <li><a href="#p=014">Emilia ليب تنت — كود 014</a></li>
+          <li><a href="#p=050">روج القلب — كود 050</a></li>
+          <li><a href="#p=107">روز بيري ماسك شفايف — كود 107</a></li>
+          <li><a href="#p=108">Last Look 2:1 — كود 108</a></li>
+          <li><a href="#p=120">روز بيري تنت للخدود والشفاه — كود 120</a></li>
+          <li><a href="#p=142">Powerpuff Girls ملمع شفاه Trio — كود 142</a></li>
+          <li><a href="#p=166">ليب لاينر ميس ديما قلم تحديد شفايف — كود 166</a></li>
+          <li><a href="#p=183">Huda Beauty Kiss Me Lip Duo - Rich Goji — كود 183</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>عناية بالشعر</h3>
+        <ul>
+          <li><a href="#p=016">كيريل كريم شعر — كود 016</a></li>
+          <li><a href="#p=029">مكواة شعر ميني بيبي ليس — كود 029</a></li>
+          <li><a href="#p=057">حليب الإمارات حمام كريم — كود 057</a></li>
+          <li><a href="#p=058">بايو سوفت حمام كريم — كود 058</a></li>
+          <li><a href="#p=101">بوبانا حمام كريم — كود 101</a></li>
+          <li><a href="#p=102">بوبانا شامبو بزيت الأرجان — كود 102</a></li>
+          <li><a href="#p=103">بوبانا بلسم — كود 103</a></li>
+          <li><a href="#p=113">Mavi Professional Gold مكواة شعر — كود 113</a></li>
+          <li><a href="#p=114">فرشاة شعر كهربائية بالبخاخ — كود 114</a></li>
+          <li><a href="#p=122a">مجموعة أرجان ديلوكس - شامبو + بلسم — كود 122</a></li>
+          <li><a href="#p=122b">مجموعة أرجان ديلوكس - حمام كريم — كود 122</a></li>
+          <li><a href="#p=122c">مجموعة أرجان ديلوكس - سيروم أرجان — كود 122</a></li>
+          <li><a href="#p=136">Twist & Go زيت للشعر — كود 136</a></li>
+          <li><a href="#p=180">أعشاب السدر البيور بنت المغرب — كود 180</a></li>
+          <li><a href="#p=187">Shea Dax Hair Styling Cream — كود 187</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>عناية بالبشرة</h3>
+        <ul>
+          <li><a href="#p=021">صن بلوك جيل دراكون — كود 021</a></li>
+          <li><a href="#p=053">SKIN1004 أمبولة سنتلا تي-تريكا — كود 053</a></li>
+          <li><a href="#p=054">Dr. Althea كريم PDRN Reju 5000 — كود 054</a></li>
+          <li><a href="#p=055">Dr. Althea سيروم أكوا مارين — كود 055</a></li>
+          <li><a href="#p=066">Purito بخاخ للوجه — كود 066</a></li>
+          <li><a href="#p=067">Purito ماسك Multi PDRN Collagen — كود 067</a></li>
+          <li><a href="#p=068">Dr. Melaxin تونر Peel Shot — كود 068</a></li>
+          <li><a href="#p=069">Medicube سيروم لحب الشباب — كود 069</a></li>
+          <li><a href="#p=070">Medicube سيروم Red — كود 070</a></li>
+          <li><a href="#p=079">Dear غسول للبشرة الدهنية — كود 079</a></li>
+          <li><a href="#p=080">كريم Dear المرطب — كود 080</a></li>
+          <li><a href="#p=089">Medicube كريم TXA نياسيناميد — كود 089</a></li>
+          <li><a href="#p=090">Medicube غسول PDRN الوردي — كود 090</a></li>
+          <li><a href="#p=094">جهاز الترا سونيك لتقشير البشرة — كود 094</a></li>
+          <li><a href="#p=095">جهاز شفط دهون الوجه والبثور — كود 095</a></li>
+          <li><a href="#p=100">بوبانا ماسك بالحليب — كود 100</a></li>
+          <li><a href="#p=104">بوبانا ماسك للمسام — كود 104</a></li>
+          <li><a href="#p=111">مايت سينما مزيل ميكب — كود 111</a></li>
+          <li><a href="#p=151">Nano Treat غسول للبشرة الدهنية — كود 151</a></li>
+          <li><a href="#p=152">نانو تريت سيروم فيتامين C — كود 152</a></li>
+          <li><a href="#p=159">بوبانا شيت ماسك — كود 159</a></li>
+          <li><a href="#p=160">كينتا Kenta كريم — كود 160</a></li>
+          <li><a href="#p=178">زيت الورد بنت المغرب — كود 178</a></li>
+          <li><a href="#p=182">SOME BY MI 30 Days Miracle Acne Clear Foam — كود 182</a></li>
+          <li><a href="#p=188">EVE Scrub 200ml — كود 188</a></li>
+          <li><a href="#p=189">T@S Coconut Milk 100g — كود 189</a></li>
+          <li><a href="#p=192">Melatime Sunscreen Spray SPF 50+ — كود 192</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>عناية بالفم</h3>
+        <ul>
+          <li><a href="#p=025">فريش لزقة فم — كود 025</a></li>
+          <li><a href="#p=026">فريش بخاخ معطر فم — كود 026</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>ايلاينر وكحل</h3>
+        <ul>
+          <li><a href="#p=031">روز بيري قلم دابل — كود 031</a></li>
+          <li><a href="#p=041">سيفورا كحل — كود 041</a></li>
+          <li><a href="#p=062">روز بيري ايلاينر — كود 062</a></li>
+          <li><a href="#p=130">روز بيري كحل — كود 130</a></li>
+          <li><a href="#p=147">SHEGLAM ايلاينر COLOR CRUSH — كود 147</a></li>
+          <li><a href="#p=158">كحل اللوان — كود 158</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>إزالة الشعر</h3>
+        <ul>
+          <li><a href="#p=035">كيمي جهاز 4×1 لإزالة الشعر — كود 035</a></li>
+          <li><a href="#p=059">شفرات بكيني إليس التركية — كود 059</a></li>
+          <li><a href="#p=060">Alice شفرات وجه 3 قطع — كود 060</a></li>
+          <li><a href="#p=091">كوكو واكس جهاز شمع + مناديل — كود 091</a></li>
+          <li><a href="#p=092">Coco شرائح شمع — كود 092</a></li>
+          <li><a href="#p=168">Dorco Eve 6 شفرة حلاقة — كود 168</a></li>
+          <li><a href="#p=179">زيت السعد بنت المغرب Cyperus Oil — كود 179</a></li>
+          <li><a href="#p=193">شفرات ترينا ديرما بلانينج (ديرما لايزر تركي مختوم) — كود 193</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>فرش وأدوات ميكب</h3>
+        <ul>
+          <li><a href="#p=047">طقم فرش — كود 047</a></li>
+          <li><a href="#p=048">فرشة بلاشر كابوكي — كود 048</a></li>
+          <li><a href="#p=049">فرش حواجب دابل — كود 049</a></li>
+          <li><a href="#p=190">طقم فرش مكياج 12 قطعة — كود 190</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>فاونديشن وكونسيلر</h3>
+        <ul>
+          <li><a href="#p=051">برايمر + كونسيلر — كود 051</a></li>
+          <li><a href="#p=082">روز بيري كوريكتور — كود 082</a></li>
+          <li><a href="#p=140">L.A. Girl تنت فاونديشن — كود 140</a></li>
+          <li><a href="#p=144">SHEGLAM كشن فاونديشن LOCK&GO — كود 144</a></li>
+          <li><a href="#p=146">شيجلام كونسيلر مصحح — كود 146</a></li>
+          <li><a href="#p=150">Bourjois ستيك فاونديشن — كود 150</a></li>
+          <li><a href="#p=161">ميبلين كونسيلر Fit Me — كود 161</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>ماسكرا ورموش</h3>
+        <ul>
+          <li><a href="#p=052">SHEGLAM مجعد رموش + مسكرا دبل — كود 052</a></li>
+          <li><a href="#p=084">SHEGLAM ماسكرا Lash Lighter — كود 084</a></li>
+          <li><a href="#p=087">جولد بيوتي ماسكرا دابل 2×1 — كود 087</a></li>
+          <li><a href="#p=088">روز جولد ماسكرا — كود 088</a></li>
+          <li><a href="#p=097">سيبال ماسكرا 3D — كود 097</a></li>
+          <li><a href="#p=145">SHEGLAM ماسكرا ووتر بروف — كود 145</a></li>
+          <li><a href="#p=162">ماسكرا جولد بيوتي — كود 162</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>برايمر وبودرة</h3>
+        <ul>
+          <li><a href="#p=081">مايت سينما كومباكت بودر — كود 081</a></li>
+          <li><a href="#p=085">روز بيري برايمر جل سوفت مات — كود 085</a></li>
+          <li><a href="#p=086">روز بيري لوس بودر — كود 086</a></li>
+          <li><a href="#p=134">هدى بيوتي باليت بودرة 4 لون — كود 134</a></li>
+          <li><a href="#p=184">Monaya Compact Powder — كود 184</a></li>
+        </ul>
+      </div>
+      <div class="catgroup">
+        <h3>منظمات وشنط</h3>
+        <ul>
+          <li><a href="#p=099">شنطة ميكب فرو — كود 099</a></li>
+          <li><a href="#p=115">منظم إكسسوارات مربع — كود 115</a></li>
+          <li><a href="#p=116">منظم اكسسوارات ومجوهرات — كود 116</a></li>
+          <li><a href="#p=117">منظم تسريحة بمراية — كود 117</a></li>
+          <li><a href="#p=118">باوتش ميكب مبطن — كود 118</a></li>
+        </ul>
+      </div>
+    </details>
+  </section>
   <footer>الأسعار من شيت منتجات أسيل يوم ٢٨ نوفمبر ٢٠٢٦ وهي أسعار البيع. التوصيل لأقرب محطة مترو ليك بـ ٤٠ جنيه. الطلب بيتم كله على واتساب، ومفيش دفع من الموقع.</footer>
 </div>
 
