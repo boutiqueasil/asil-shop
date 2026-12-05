@@ -172,6 +172,7 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--hairli
 .pdp-size { min-height: 44px; padding: 8px 16px; border-radius: 12px; border: 1px solid var(--hairline); background: transparent; font: inherit; color: var(--ink); cursor: pointer; }
 .pdp-size.on { border: 2px solid var(--ink); font-weight: 800; }
 .pdp-desc { color: var(--ink-2); margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--hairline); }
+.pdp-desc.desc-text { text-align: start; }
 .pdp-actions { display: grid; gap: 10px; margin-top: 18px; }
 .pdp-actions .btn { width: 100%; padding: 14px 16px; font-size: 16px; }
 .card.tap { cursor: pointer; }
@@ -830,7 +831,7 @@ function renderPdp() {
   }
   const desc = document.createElement('p'); desc.className = 'pdp-desc';
   if (p.desc) {
-    const dp = document.createElement('p'); dp.className = 'pdp-desc';
+    const dp = document.createElement('p'); dp.className = 'pdp-desc desc-text';
     p.desc.forEach((t, i) => { if (i) dp.appendChild(document.createElement('br')); dp.appendChild(document.createTextNode(t)); });
     right.appendChild(dp);
   } else if (p.contents) {
