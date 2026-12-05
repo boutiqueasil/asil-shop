@@ -592,7 +592,7 @@ function cartItems() {
   return out;
 }
 const cartCount = () => cartItems().reduce((s, i) => s + i.qty, 0);
-const DEVICES = new Set(['029','035','091','094','095','113']);
+const DEVICES = new Set(['029','035','091','094','095','113','194']);
 function wasOf(p, vi) {
   if (p.unpriced) return null;
   const pr = priceOf(p, vi);
