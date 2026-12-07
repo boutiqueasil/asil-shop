@@ -605,7 +605,22 @@ function wasOf(p, vi) {
 const priceHtml = (p, vi) => { const w = wasOf(p, vi); return `<span class="pblock">` + (w ? `<span class="prow"><span class="was"><bdi>${egp(w.was)}</bdi></span><span class="off">خصم ${egp(w.pct)}٪</span></span>` : '') + `<span class="price"><bdi>${egp(priceOf(p, vi))}</bdi> جنيه</span></span>`; };
 const cartTotal = () => cartItems().reduce((s, i) => s + i.qty * i.price, 0);
 
-function gc(path, title) { try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path, title: title || path, event: true }); } catch (e) {} }
+var gcq = [];
+function gc(path, title) {
+  var ev = { path: path, title: title || path, event: true };
+  try { if (window.goatcounter && goatcounter.count) { goatcounter.count(ev); return; } } catch (e) {}
+  if (gcq.length < 50) gcq.push(ev);
+}
+function gcFlush() {
+  if (!(window.goatcounter && goatcounter.count)) return false;
+  while (gcq.length) { var ev = gcq.shift(); try { goatcounter.count(ev); } catch (e) { gcq.length = 0; break; } }
+  return true;
+}
+(function () {
+  var n = 0, t = setInterval(function () { if (gcFlush() || ++n > 40) clearInterval(t); }, 250);
+  window.addEventListener('load', gcFlush);
+  window.addEventListener('pagehide', gcFlush);
+})();
 function add(key) { gc('add-to-cart/' + String(key).split('~')[0]); cart[key] = (cart[key] || 0) + 1; saveCart(); renderGrid(); renderCartBar(); }
 function setQty(key, qty) {
   if (qty <= 0) delete cart[key]; else cart[key] = qty;
@@ -964,6 +979,6 @@ document.addEventListener('click', e => {
   else { const m = t.match(/كود (\d+)/); gc('ask-price/' + (m ? m[1] : '?')); }
 }, true);
 </script>
-<script data-goatcounter="https://asilboutique.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://asilboutique.goatcounter.com/count" async src="//gc.zgo.at/count.js" onload="gcFlush()"></script>
 </body>
 </html>
