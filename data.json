@@ -1387,7 +1387,8 @@
    "variants": [
     {
      "label": "٥٠ مل",
-     "sale": 200
+     "sale": 200,
+     "out": true
     },
     {
      "label": "٣٠ مل",

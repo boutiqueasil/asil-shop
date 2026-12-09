@@ -100,6 +100,10 @@ ol.steps li:last-child { border-bottom: none; }
 .btn-teal { background: var(--teal); color: #fff; display: block; padding: 14px; font-size: 16px; }
 .btn-teal:hover { background: var(--teal-dark); }
 .add-btn { margin-top: 4px; width: 100%; }
+.btn-out, .btn-out:disabled { background: #e9e1e0; color: #7d7071; cursor: not-allowed; font-weight: 700; }
+.price.out { color: #8a7b7c; font-weight: 700; font-size: 13px; }
+.pdp-price.out { color: #8a7b7c; font-weight: 800; font-size: 20px; }
+.pdp-size.out { opacity: .55; }
 
 .empty-box { padding: 24px 0; color: var(--ink-2); display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .empty-box[hidden] { display: none; }
@@ -581,13 +585,14 @@ const pid = p => p.id || p.code;
 const keyOf = (p, vi) => vi > 0 ? `${pid(p)}~${vi}` : pid(p);
 const priceOf = (p, vi) => p.unpriced ? 0 : (p.variants ? p.variants[vi].sale : p.sale);
 const sizeOf = (p, vi) => p.variants ? p.variants[vi].label : p.size;
+const isOut = (p, vi) => !!(p.out || (p.variants && p.variants[vi] && p.variants[vi].out));
 function cartItems() {
   const out = [];
   PRODUCTS.forEach(p => {
     const n = p.variants ? p.variants.length : 1;
     for (let vi = 0; vi < n; vi++) {
       const key = keyOf(p, vi), qty = cart[key] || 0;
-      if (qty > 0 && !p.unpriced) out.push({ p, vi, key, qty, price: priceOf(p, vi), size: sizeOf(p, vi) });
+      if (qty > 0 && !p.unpriced && !isOut(p, vi)) out.push({ p, vi, key, qty, price: priceOf(p, vi), size: sizeOf(p, vi) });
     }
   });
   return out;
@@ -595,14 +600,14 @@ function cartItems() {
 const cartCount = () => cartItems().reduce((s, i) => s + i.qty, 0);
 const DEVICES = new Set(['029','035','091','094','095','113','194']);
 function wasOf(p, vi) {
-  if (p.unpriced) return null;
+  if (p.unpriced || isOut(p, vi)) return null;
   const pr = priceOf(p, vi);
   if (p.was && !p.variants) return { was: p.was, pct: Math.round((1 - pr / p.was) * 100) };
   const k = p.cat === 'عطور وبادي سبلاش' ? 1.30 : DEVICES.has(p.code) ? 1.22 : 1.15;
   const was = Math.round(pr * k / 5) * 5;
   return { was, pct: Math.round((1 - pr / was) * 100) };
 }
-const priceHtml = (p, vi) => { const w = wasOf(p, vi); return `<span class="pblock">` + (w ? `<span class="prow"><span class="was"><bdi>${egp(w.was)}</bdi></span><span class="off">خصم ${egp(w.pct)}٪</span></span>` : '') + `<span class="price"><bdi>${egp(priceOf(p, vi))}</bdi> جنيه</span></span>`; };
+const priceHtml = (p, vi) => { if (isOut(p, vi)) return '<span class="pblock"><span class="price out">غير متوفر حاليًا</span></span>'; const w = wasOf(p, vi); return `<span class="pblock">` + (w ? `<span class="prow"><span class="was"><bdi>${egp(w.was)}</bdi></span><span class="off">خصم ${egp(w.pct)}٪</span></span>` : '') + `<span class="price"><bdi>${egp(priceOf(p, vi))}</bdi> جنيه</span></span>`; };
 const cartTotal = () => cartItems().reduce((s, i) => s + i.qty * i.price, 0);
 
 var gcq = [];
@@ -621,7 +626,12 @@ function gcFlush() {
   window.addEventListener('load', gcFlush);
   window.addEventListener('pagehide', gcFlush);
 })();
-function add(key) { gc('add-to-cart/' + String(key).split('~')[0]); cart[key] = (cart[key] || 0) + 1; saveCart(); renderGrid(); renderCartBar(); }
+function add(key) {
+  const parts = String(key).split('~');
+  const p0 = PRODUCTS.find(x => String(pid(x)) === parts[0]);
+  if (p0 && isOut(p0, parts[1] ? Number(parts[1]) : 0)) return;
+  gc('add-to-cart/' + parts[0]); cart[key] = (cart[key] || 0) + 1; saveCart(); renderGrid(); renderCartBar();
+}
 function setQty(key, qty) {
   if (qty <= 0) delete cart[key]; else cart[key] = qty;
   saveCart(); renderCart(); renderGrid(); renderCartBar();
@@ -723,7 +733,7 @@ function renderGrid() {
       sc.setAttribute('aria-label', 'اختاري الحجم');
       p.variants.forEach((v, i) => {
         const o = document.createElement('option');
-        o.value = i; o.textContent = `${v.label} - ${egp(v.sale)} جنيه`;
+        o.value = i; o.textContent = v.out ? `${v.label} - غير متوفر` : `${v.label} - ${egp(v.sale)} جنيه`;
         if (i === vi) o.selected = true;
         sc.appendChild(o);
       });
@@ -739,6 +749,11 @@ function renderGrid() {
       card.appendChild(a);
       grid.appendChild(card);
       return;
+    }
+    if (isOut(p, vi)) {
+      const ob = document.createElement('button');
+      ob.type = 'button'; ob.className = 'btn add-btn btn-out'; ob.disabled = true; ob.textContent = 'غير متوفر حاليًا';
+      card.appendChild(ob); grid.appendChild(card); return;
     }
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -832,13 +847,14 @@ function renderPdp() {
   const pr = document.createElement('div'); pr.className = 'pdp-price';
   pr.innerHTML = p.unpriced ? '' : `<bdi>${egp(priceOf(p, vi))}</bdi> جنيه` + (wasOf(p, vi) ? ` <span class="was" style="font-size:21px"><bdi>${egp(wasOf(p, vi).was)}</bdi></span> <span class="off" style="font-size:16px">خصم ${egp(wasOf(p, vi).pct)}٪</span>` : '');
   if (p.unpriced) pr.textContent = 'السعر عند الطلب';
+  if (isOut(p, vi)) { pr.textContent = 'غير متوفر حاليًا'; pr.classList.add('out'); }
   right.appendChild(pr);
   if (p.variants) {
     const l = document.createElement('div'); l.className = 'pdp-label'; l.textContent = 'اختاري الحجم'; right.appendChild(l);
     const row = document.createElement('div'); row.className = 'pdp-sizes';
     p.variants.forEach((v, i) => {
       const b = document.createElement('button'); b.type = 'button';
-      b.className = 'pdp-size' + (i === vi ? ' on' : ''); b.textContent = v.label;
+      b.className = 'pdp-size' + (i === vi ? ' on' : '') + (v.out ? ' out' : ''); b.textContent = v.label;
       b.onclick = () => { sel[pid(p)] = i; renderPdp(); renderGrid(); };
       row.appendChild(b);
     });
@@ -864,6 +880,9 @@ function renderPdp() {
     a.textContent = 'السعر عند الطلب';
     a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`أهلا، عايزة أعرف سعر كود ${p.code} - ${p.name}`)}`;
     act.appendChild(a);
+  } else if (isOut(p, vi)) {
+    const ob = document.createElement('button'); ob.type = 'button'; ob.className = 'btn btn-out'; ob.disabled = true; ob.textContent = 'غير متوفر حاليًا';
+    act.appendChild(ob);
   } else {
     const n = cart[keyOf(p, vi)] || 0;
     const add_ = document.createElement('button'); add_.type = 'button'; add_.className = 'btn btn-primary';
