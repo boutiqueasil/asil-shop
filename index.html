@@ -600,7 +600,7 @@ function cartItems() {
 const cartCount = () => cartItems().reduce((s, i) => s + i.qty, 0);
 const DEVICES = new Set(['029','035','091','094','095','113','194']);
 function wasOf(p, vi) {
-  if (p.unpriced || isOut(p, vi)) return null;
+  if (p.unpriced || isOut(p, vi) || p.nowas) return null;
   const pr = priceOf(p, vi);
   if (p.was && !p.variants) return { was: p.was, pct: Math.round((1 - pr / p.was) * 100) };
   const k = p.cat === 'عطور وبادي سبلاش' ? 1.30 : DEVICES.has(p.code) ? 1.22 : 1.15;
