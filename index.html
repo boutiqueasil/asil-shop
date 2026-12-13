@@ -1005,6 +1005,19 @@ document.addEventListener('click', e => {
   else { const m = t.match(/كود (\d+)/); gc('ask-price/' + (m ? m[1] : '?')); }
 }, true);
 </script>
-<script data-goatcounter="https://asilboutique.goatcounter.com/count" async src="//gc.zgo.at/count.js" onload="gcFlush()"></script>
+<script>
+(function () {
+  if (/[?&#]nocount/.test(location.href)) {
+    window.goatcounter = { no_onload: true, allow_local: true, count: function () {}, filter: function () { return true; } };
+    return;
+  }
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = '//gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', 'https://asilboutique.goatcounter.com/count');
+  s.addEventListener('load', function () { if (window.gcFlush) gcFlush(); });
+  document.head.appendChild(s);
+})();
+</script>
 </body>
 </html>
