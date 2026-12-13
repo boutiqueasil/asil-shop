@@ -80,7 +80,7 @@ ol.steps li:last-child { border-bottom: none; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 @media (min-width: 768px) { .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; } }
-.card { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--hairline); border-radius: 12px; padding: 12px; }
+.card { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--hairline); border-radius: 12px; padding: 12px; content-visibility: auto; contain-intrinsic-size: auto 300px; }
 .card-name { font-weight: 700; font-size: 14px; line-height: 1.5; }
 .card-meta { color: var(--ink-2); font-size: 12px; min-height: 18px; }
 .card-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -704,6 +704,59 @@ function buildGallery(p, big) {
   return wrap;
 }
 
+function buildCard(p) {
+  const vi = p.variants ? (sel[pid(p)] || 0) : 0;
+  const inCart = cart[keyOf(p, vi)] || 0;
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+      <div class="card-name"></div>
+      <div class="card-meta"></div>
+      <div class="card-foot">
+        ${p.unpriced ? '<span class="price ask"></span>' : priceHtml(p, vi)}
+        ${p.nocode ? '' : `<span class="code">كود <bdi>${p.code}</bdi></span>`}
+      </div>`;
+  if (p.n) card.insertBefore(buildGallery(p), card.firstChild);
+  card.querySelector('.card-name').textContent = p.name;
+  card.classList.add('tap');
+  card.addEventListener('click', e => { if (e.target.closest('.add-btn, select, .garrow, a')) return; openPdp(p); });
+  card.querySelector('.card-meta').textContent = p.nocode ? '' : [p.variants ? null : p.size, p.cat].filter(Boolean).join(' • ');
+  if (p.variants) {
+    const sc = document.createElement('select');
+    sc.className = 'size-sel';
+    sc.setAttribute('aria-label', 'اختاري الحجم');
+    p.variants.forEach((v, i) => {
+      const o = document.createElement('option');
+      o.value = i; o.textContent = v.out ? `${v.label} - غير متوفر` : `${v.label} - ${egp(v.sale)} جنيه`;
+      if (i === vi) o.selected = true;
+      sc.appendChild(o);
+    });
+    sc.onchange = () => { sel[pid(p)] = Number(sc.value); renderGrid(); };
+    card.insertBefore(sc, card.querySelector('.card-foot'));
+  }
+  if (p.unpriced) {
+    const a = document.createElement('a');
+    a.className = 'btn btn-soft add-btn';
+    a.target = '_blank'; a.rel = 'noreferrer';
+    a.textContent = 'السعر عند الطلب';
+    a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`أهلا، عايزة أعرف سعر كود ${p.code} - ${p.name}`)}`;
+    card.appendChild(a);
+    return card;
+  }
+  if (isOut(p, vi)) {
+    const ob = document.createElement('button');
+    ob.type = 'button'; ob.className = 'btn add-btn btn-out'; ob.disabled = true; ob.textContent = 'غير متوفر حاليًا';
+    card.appendChild(ob); return card;
+  }
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn add-btn ' + (inCart > 0 ? 'btn-soft' : 'btn-primary');
+  btn.textContent = inCart > 0 ? `في السلة (${egp(inCart)}) +` : 'أضف للسلة';
+  btn.onclick = () => add(keyOf(p, vi));
+  card.appendChild(btn);
+  return card;
+}
+
 function renderGrid() {
   const list = filtered();
   const grid = document.getElementById('grid');
@@ -717,59 +770,15 @@ function renderGrid() {
   }
   emptyBox.hidden = true;
   grid.innerHTML = '';
-  list.forEach(p => {
-    const vi = p.variants ? (sel[pid(p)] || 0) : 0;
-    const inCart = cart[keyOf(p, vi)] || 0;
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `
-      <div class="card-name"></div>
-      <div class="card-meta"></div>
-      <div class="card-foot">
-        ${p.unpriced ? '<span class="price ask"></span>' : priceHtml(p, vi)}
-        ${p.nocode ? '' : `<span class="code">كود <bdi>${p.code}</bdi></span>`}
-      </div>`;
-    if (p.n) card.insertBefore(buildGallery(p), card.firstChild);
-    card.querySelector('.card-name').textContent = p.name;
-    card.classList.add('tap');
-    card.addEventListener('click', e => { if (e.target.closest('.add-btn, select, .garrow, a')) return; openPdp(p); });
-    card.querySelector('.card-meta').textContent = p.nocode ? '' : [p.variants ? null : p.size, p.cat].filter(Boolean).join(' • ');
-    if (p.variants) {
-      const sc = document.createElement('select');
-      sc.className = 'size-sel';
-      sc.setAttribute('aria-label', 'اختاري الحجم');
-      p.variants.forEach((v, i) => {
-        const o = document.createElement('option');
-        o.value = i; o.textContent = v.out ? `${v.label} - غير متوفر` : `${v.label} - ${egp(v.sale)} جنيه`;
-        if (i === vi) o.selected = true;
-        sc.appendChild(o);
-      });
-      sc.onchange = () => { sel[pid(p)] = Number(sc.value); renderGrid(); };
-      card.insertBefore(sc, card.querySelector('.card-foot'));
-    }
-    if (p.unpriced) {
-      const a = document.createElement('a');
-      a.className = 'btn btn-soft add-btn';
-      a.target = '_blank'; a.rel = 'noreferrer';
-      a.textContent = 'السعر عند الطلب';
-      a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`أهلا، عايزة أعرف سعر كود ${p.code} - ${p.name}`)}`;
-      card.appendChild(a);
-      grid.appendChild(card);
-      return;
-    }
-    if (isOut(p, vi)) {
-      const ob = document.createElement('button');
-      ob.type = 'button'; ob.className = 'btn add-btn btn-out'; ob.disabled = true; ob.textContent = 'غير متوفر حاليًا';
-      card.appendChild(ob); grid.appendChild(card); return;
-    }
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'btn add-btn ' + (inCart > 0 ? 'btn-soft' : 'btn-primary');
-    btn.textContent = inCart > 0 ? `في السلة (${egp(inCart)}) +` : 'أضف للسلة';
-    btn.onclick = () => add(keyOf(p, vi));
-    card.appendChild(btn);
-    grid.appendChild(card);
-  });
+  const CHUNK = 24;
+  let i = 0;
+  (function step() {
+    const frag = document.createDocumentFragment();
+    const end = Math.min(i + CHUNK, list.length);
+    for (; i < end; i++) frag.appendChild(buildCard(list[i]));
+    grid.appendChild(frag);
+    if (i < list.length) setTimeout(step, 0);
+  })();
 }
 
 function renderCartBar() {
@@ -939,7 +948,8 @@ fetch('data.json?v=' + Date.now()).then(r => r.json()).then(data => {
   renderChips(); renderGrid(); renderCartBar(); openFromHash();
 });
 
-document.getElementById('search').addEventListener('input', e => { q = e.target.value; renderGrid(); });
+let searchTimer = null;
+document.getElementById('search').addEventListener('input', e => { const v = e.target.value; clearTimeout(searchTimer); searchTimer = setTimeout(() => { q = v; renderGrid(); }, 140); });
 document.getElementById('resetBtn').onclick = () => {
   q = ''; document.getElementById('search').value = ''; cat = ALL;
   renderChips(); renderGrid();
