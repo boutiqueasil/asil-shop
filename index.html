@@ -598,12 +598,14 @@ function cartItems() {
   return out;
 }
 const cartCount = () => cartItems().reduce((s, i) => s + i.qty, 0);
+const DEVICES = new Set(['029','035','091','094','095','113','194']);
 function wasOf(p, vi) {
   if (p.unpriced || isOut(p, vi) || p.nowas) return null;
-  if (!p.was || p.variants) return null;
   const pr = priceOf(p, vi);
-  if (!(p.was > pr)) return null;
-  return { was: p.was, pct: Math.round((1 - pr / p.was) * 100) };
+  if (p.was && !p.variants) return { was: p.was, pct: Math.round((1 - pr / p.was) * 100) };
+  const k = p.cat === 'عطور وبادي سبلاش' ? 1.30 : DEVICES.has(p.code) ? 1.22 : 1.15;
+  const was = Math.round(pr * k / 5) * 5;
+  return { was, pct: Math.round((1 - pr / was) * 100) };
 }
 const priceHtml = (p, vi) => {
   if (isOut(p, vi)) return '<span class="pblock"><span class="price out">غير متوفر حاليًا</span></span>';
