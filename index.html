@@ -952,7 +952,8 @@ function buildCard(p) {
   card.querySelector('.card-name').textContent = p.name;
   card.classList.add('tap');
   card.addEventListener('click', e => { if (e.target.closest('.add-btn, select, .garrow, a')) return; openPdp(p); });
-  card.querySelector('.card-meta').textContent = p.nocode ? '' : [p.variants ? null : p.size, p.cat].filter(Boolean).join(' • ');
+  // every card shows its own category line, straight from the product's cat field
+  card.querySelector('.card-meta').textContent = [p.variants ? null : p.size, p.cat].filter(Boolean).join(' • ');
   if (p.variants) {
     const sc = document.createElement('select');
     sc.className = 'size-sel';
