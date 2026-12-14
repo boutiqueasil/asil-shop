@@ -586,7 +586,8 @@ function saveCart() { try { localStorage.setItem('asil-cart-v1', JSON.stringify(
 const sel = {};
 const pid = p => p.id || p.code;
 const keyOf = (p, vi) => vi > 0 ? `${pid(p)}~${vi}` : pid(p);
-const priceOf = (p, vi) => p.unpriced ? 0 : (p.variants ? p.variants[vi].sale : p.sale);
+const priceOf = (p, vi) => p.unpriced ? 0 : (p.variants ? (p.variants[vi].sale || 0) : p.sale);
+const askOf = (p, vi) => !!(p.unpriced || (p.variants && p.variants[vi] && p.variants[vi].ask));
 const sizeOf = (p, vi) => p.variants ? p.variants[vi].label : p.size;
 const isOut = (p, vi) => !!(p.out || (p.variants && p.variants[vi] && p.variants[vi].out));
 function cartItems() {
@@ -595,7 +596,7 @@ function cartItems() {
     const n = p.variants ? p.variants.length : 1;
     for (let vi = 0; vi < n; vi++) {
       const key = keyOf(p, vi), qty = cart[key] || 0;
-      if (qty > 0 && !p.unpriced && !isOut(p, vi)) out.push({ p, vi, key, qty, price: priceOf(p, vi), size: sizeOf(p, vi) });
+      if (qty > 0 && !askOf(p, vi) && !isOut(p, vi)) out.push({ p, vi, key, qty, price: priceOf(p, vi), size: sizeOf(p, vi) });
     }
   });
   return out;
@@ -603,7 +604,7 @@ function cartItems() {
 const cartCount = () => cartItems().reduce((s, i) => s + i.qty, 0);
 const DEVICES = new Set(['029','035','091','094','095','113','194']);
 function wasOf(p, vi) {
-  if (p.unpriced || isOut(p, vi) || p.nowas) return null;
+  if (askOf(p, vi) || isOut(p, vi) || p.nowas) return null;
   const pr = priceOf(p, vi);
   if (p.was && !p.variants) return { was: p.was, pct: Math.round((1 - pr / p.was) * 100) };
   const k = p.cat === 'عطور وبادي سبلاش' ? 1.30 : DEVICES.has(p.code) ? 1.22 : 1.15;
@@ -611,6 +612,7 @@ function wasOf(p, vi) {
   return { was, pct: Math.round((1 - pr / was) * 100) };
 }
 const priceHtml = (p, vi) => {
+  if (askOf(p, vi)) return '<span class="price ask">السعر عند الطلب</span>';
   if (isOut(p, vi)) return '<span class="pblock"><span class="price out">غير متوفر حاليًا</span></span>';
   const w = wasOf(p, vi);
   return '<span class="pblock">'
@@ -639,7 +641,7 @@ function gcFlush() {
 function add(key) {
   const parts = String(key).split('~');
   const p0 = PRODUCTS.find(x => String(pid(x)) === parts[0]);
-  if (p0 && isOut(p0, parts[1] ? Number(parts[1]) : 0)) return;
+  if (p0 && (isOut(p0, parts[1] ? Number(parts[1]) : 0) || askOf(p0, parts[1] ? Number(parts[1]) : 0))) return;
   gc('add-to-cart/' + parts[0]); cart[key] = (cart[key] || 0) + 1; saveCart(); renderGrid(); renderCartBar();
 }
 function setQty(key, qty) {
@@ -716,7 +718,7 @@ function buildCard(p) {
       <div class="card-name"></div>
       <div class="card-meta"></div>
       <div class="card-foot">
-        ${p.unpriced ? '<span class="price ask"></span>' : priceHtml(p, vi)}
+        ${askOf(p, vi) ? `<span class="price ask">${p.unpriced ? '' : 'السعر عند الطلب'}</span>` : priceHtml(p, vi)}
         ${p.nocode ? '' : `<span class="code">كود <bdi>${p.code}</bdi></span>`}
       </div>`;
   if (p.n) card.insertBefore(buildGallery(p), card.firstChild);
@@ -730,19 +732,19 @@ function buildCard(p) {
     sc.setAttribute('aria-label', 'اختاري الحجم');
     p.variants.forEach((v, i) => {
       const o = document.createElement('option');
-      o.value = i; o.textContent = v.out ? `${v.label} - غير متوفر` : `${v.label} - ${egp(v.sale)} جنيه`;
+      o.value = i; o.textContent = v.out ? `${v.label} - غير متوفر` : (v.ask ? `${v.label} - السعر عند الطلب` : `${v.label} - ${egp(v.sale)} جنيه`);
       if (i === vi) o.selected = true;
       sc.appendChild(o);
     });
     sc.onchange = () => { sel[pid(p)] = Number(sc.value); renderGrid(); };
     card.insertBefore(sc, card.querySelector('.card-foot'));
   }
-  if (p.unpriced) {
+  if (askOf(p, vi)) {
     const a = document.createElement('a');
     a.className = 'btn btn-soft add-btn';
     a.target = '_blank'; a.rel = 'noreferrer';
     a.textContent = 'السعر عند الطلب';
-    a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`أهلا، عايزة أعرف سعر كود ${p.code} - ${p.name}`)}`;
+    a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`أهلا، عايزة أعرف سعر كود ${p.code} - ${p.name}${sizeOf(p, vi) ? ' - ' + sizeOf(p, vi) : ''}`)}`;
     card.appendChild(a);
     return card;
   }
@@ -864,8 +866,8 @@ function renderPdp() {
   const right = document.createElement('div');
   const h = document.createElement('h1'); h.className = 'pdp-name'; h.textContent = p.name; right.appendChild(h);
   const pr = document.createElement('div'); pr.className = 'pdp-price';
-  pr.innerHTML = p.unpriced ? '' : `<bdi>${egp(priceOf(p, vi))}</bdi> جنيه` + (wasOf(p, vi) ? ` <span class="was" style="font-size:21px"><bdi>${egp(wasOf(p, vi).was)}</bdi></span> <span class="off" style="font-size:16px">خصم ${egp(wasOf(p, vi).pct)}٪</span>` : '');
-  if (p.unpriced) pr.textContent = 'السعر عند الطلب';
+  pr.innerHTML = askOf(p, vi) ? '' : `<bdi>${egp(priceOf(p, vi))}</bdi> جنيه` + (wasOf(p, vi) ? ` <span class="was" style="font-size:21px"><bdi>${egp(wasOf(p, vi).was)}</bdi></span> <span class="off" style="font-size:16px">خصم ${egp(wasOf(p, vi).pct)}٪</span>` : '');
+  if (askOf(p, vi)) pr.textContent = 'السعر عند الطلب';
   if (isOut(p, vi)) { pr.textContent = 'غير متوفر حاليًا'; pr.classList.add('out'); }
   right.appendChild(pr);
   if (p.variants) {
@@ -894,10 +896,10 @@ function renderPdp() {
   right.appendChild(desc);
   }
   const act = document.createElement('div'); act.className = 'pdp-actions';
-  if (p.unpriced) {
+  if (askOf(p, vi)) {
     const a = document.createElement('a'); a.className = 'btn btn-soft'; a.target = '_blank'; a.rel = 'noreferrer';
     a.textContent = 'السعر عند الطلب';
-    a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`أهلا، عايزة أعرف سعر كود ${p.code} - ${p.name}`)}`;
+    a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`أهلا، عايزة أعرف سعر كود ${p.code} - ${p.name}${sizeOf(p, vi) ? ' - ' + sizeOf(p, vi) : ''}`)}`;
     act.appendChild(a);
   } else if (isOut(p, vi)) {
     const ob = document.createElement('button'); ob.type = 'button'; ob.className = 'btn btn-out'; ob.disabled = true; ob.textContent = 'غير متوفر حاليًا';
