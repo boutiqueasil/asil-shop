@@ -211,18 +211,17 @@ details.catlist summary { cursor: pointer; font-weight: 700; color: var(--teal-d
 
 /* ---- categories circles (added) ---- */
 .cats { margin: 30px 0 4px; }
-.catcircles { display: flex; gap: 16px; overflow-x: auto; padding: 6px 2px 12px; scrollbar-width: none; }
+.catcircles { --catc: 78px; display: flex; gap: 16px; overflow-x: auto; padding: 6px 2px 12px; scrollbar-width: none; }
 .catcircles::-webkit-scrollbar { display: none; }
 .catc { flex: 0 0 auto; width: 88px; display: flex; flex-direction: column; align-items: center; gap: 7px;
   background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
-.catc-img { width: 78px; height: 78px; border-radius: 50%; overflow: hidden; background: var(--sand); display: block;
+.catc-img { width: var(--catc); height: var(--catc); border-radius: 50%; overflow: hidden; background: var(--sand); display: block;
   box-shadow: 0 0 0 1px var(--hairline); transition: box-shadow .25s ease; }
-.catc-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.catc-img img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; }
 .catc:hover .catc-img, .catc.on .catc-img { box-shadow: 0 0 0 2px var(--teal); }
-.catc:hover .catc-img img { transform: scale(1.08); }
 .catc b { font-size: 11.5px; line-height: 1.45; font-weight: 600; text-align: center; color: var(--ink); }
 .catc span { font-size: 10px; color: var(--ink-2); }
-@media (max-width: 520px) { .catc { width: 76px; } .catc-img { width: 66px; height: 66px; } .catc b { font-size: 11px; } }
+@media (max-width: 520px) { .catcircles { --catc: 66px; } .catc { width: 76px; } .catc b { font-size: 11px; } }
 @media (min-width: 641px) { .catcircles { flex-wrap: wrap; justify-content: center; overflow-x: visible; row-gap: 14px; } }
 
 /* ---- floating whatsapp (added) ---- */
@@ -827,6 +826,30 @@ function renderChips() {
   renderCatCircles();
 }
 
+// Category circle photos: one fixed file per category, in the same order as data.json categories.
+// Swapping a category photo = replace that file (same name). No code change needed.
+const CAT_IMG = {
+  'بوكسات وهدايا':      'cats/cat-01-boxes-gifts.jpg',
+  'عناية بالجسم':        'cats/cat-02-body-care.jpg',
+  'عطور وبادي سبلاش':    'cats/cat-03-perfume-body-splash.jpg',
+  'بلاشر وهايلايتر':     'cats/cat-04-blush-highlighter.jpg',
+  'اي شادو':            'cats/cat-05-eyeshadow.jpg',
+  'حواجب':              'cats/cat-06-brows.jpg',
+  'عناية بالقدم':        'cats/cat-07-foot-care.jpg',
+  'باليت ميكب':         'cats/cat-08-makeup-palette.jpg',
+  'شفاه وتنت':          'cats/cat-09-lips-tint.jpg',
+  'عناية بالشعر':        'cats/cat-10-hair-care.jpg',
+  'عناية بالبشرة':       'cats/cat-11-skincare.jpg',
+  'عناية بالفم':         'cats/cat-12-oral-care.jpg',
+  'ايلاينر وكحل':       'cats/cat-13-eyeliner-kohl.jpg',
+  'إزالة الشعر':        'cats/cat-14-hair-removal.jpg',
+  'فرش وأدوات ميكب':    'cats/cat-15-brushes-tools.jpg',
+  'فاونديشن وكونسيلر':  'cats/cat-16-foundation-concealer.jpg',
+  'ماسكرا ورموش':       'cats/cat-17-mascara-lashes.jpg',
+  'برايمر وبودرة':      'cats/cat-18-primer-powder.jpg',
+  'منظمات وشنط':        'cats/cat-19-organizers-bags.jpg'
+};
+
 function renderCatCircles() {
   const el = document.getElementById('catCircles');
   if (!el) return;
@@ -839,13 +862,21 @@ function renderCatCircles() {
     b.setAttribute('aria-label', c);
     const th = document.createElement('span');
     th.className = 'catc-img';
-    if (first) {
+    const catSrc = CAT_IMG[c];
+    const fbSrc = first ? (first.img || ('img/' + (first.ph || first.code) + '.jpg')) + vq() : '';
+    if (catSrc || fbSrc) {
       const im = document.createElement('img');
       im.alt = '';
       im.loading = 'lazy';
       im.decoding = 'async';
       im.width = 160; im.height = 160;
-      im.src = (first.img || ('img/' + (first.ph || first.code) + '.jpg')) + vq();
+      // fixed category photo first; falls back to the first product photo until the real one is in place
+      let tried = catSrc ? 0 : 1;
+      im.onerror = () => {
+        if (tried === 0 && fbSrc) { tried = 1; im.src = fbSrc; }
+        else { im.onerror = null; im.remove(); }
+      };
+      im.src = catSrc || fbSrc;
       th.appendChild(im);
     }
     const t = document.createElement('b');
