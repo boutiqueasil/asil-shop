@@ -278,11 +278,13 @@ details.catlist summary { cursor: pointer; font-weight: 700; color: var(--teal-d
 }
 
 /* ---- warm hero (added) ---- */
-.hero2 { width: 100%; height: 550px; overflow: hidden; margin: 0;
-  background: linear-gradient(115deg, #F7EBDE 0%, #F1DCD0 34%, #E8CEC9 60%, #EFD9CE 82%, #F6E9DC 100%); }
-.hero2-img { display: block; height: 100%; width: auto; max-width: 100%; margin: 0 auto; object-fit: contain;
-  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, #000 17%, #000 83%, rgba(0,0,0,0) 100%);
-          mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, #000 17%, #000 83%, rgba(0,0,0,0) 100%); }
+.hero2 { position: relative; width: 100%; height: 550px; overflow: hidden; margin: 0;
+  background: #EBD8CB url("hero-bg.jpg") center / cover no-repeat; }
+.hero2-img { position: relative; display: block; height: 100%; width: auto; max-width: 100%; margin: 0 auto; object-fit: contain;
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, #000 15%, #000 85%, rgba(0,0,0,0) 100%);
+          mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, #000 15%, #000 85%, rgba(0,0,0,0) 100%); }
+.hero2::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(251,246,239,0) 0%, rgba(251,246,239,.55) 55%, var(--page) 100%); }
 header { text-align: center; }
 header h1.wordmark { font-family: 'Great Vibes', 'Playfair Display', Georgia, cursive; font-weight: 400; letter-spacing: .5px;
   font-size: clamp(44px, 6.4vw, 74px); line-height: 1.25; margin: 6px 0 10px; color: var(--ink); }
@@ -291,9 +293,10 @@ header h1.wordmark { font-family: 'Great Vibes', 'Playfair Display', Georgia, cu
 .btn-outline { display: inline-block; border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px; padding: 11px 28px; font-size: 14px; text-decoration: none; }
 .btn-outline:hover { background: var(--ink); color: var(--page); }
 @media (max-width: 720px) {
-  .hero2 { height: 640px; }
+  .hero2 { height: 640px; background: var(--sand); }
   .hero2-img { width: 100%; height: 100%; object-fit: cover; object-position: 44% 18%;
     -webkit-mask-image: none; mask-image: none; }
+  .hero2::after { display: none; }
   .hero2-sub { font-size: 14px; }
 }
 /* equalise the price block so the discount row never shifts the button */
