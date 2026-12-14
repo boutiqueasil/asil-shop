@@ -757,11 +757,20 @@
           en.target.classList.add('rv-on');
           io.unobserve(en.target);
         });
-      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+      }, { rootMargin: '0px 0px -40px 0px', threshold: 0 });
       document.querySelectorAll('main > section').forEach(sec => {
         sec.classList.add('rv');
         io.observe(sec);
       });
+      /* safety net: anything already on screen must never stay hidden */
+      setTimeout(() => {
+        document.querySelectorAll('main > section.rv:not(.rv-on)').forEach(sec => {
+          if (sec.getBoundingClientRect().top < window.innerHeight * 1.4) {
+            sec.classList.add('rv-on');
+            io.unobserve(sec);
+          }
+        });
+      }, 2200);
     }
   }
 
