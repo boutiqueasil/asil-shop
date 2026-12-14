@@ -164,7 +164,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 .sl-dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: #DCD5CE; cursor: pointer; }
 .sl-dot.on { background: var(--ink); }
 @media (max-width: 860px) {
-  .slide-in { grid-template-columns: 1fr; gap: 22px; min-height: 440px; padding: 30px 0 46px; }
+  .slide-in { grid-template-columns: 1fr; gap: 22px; min-height: 440px; padding: 30px 24px 46px; }
   .slide-in.center { text-align: center; }
   .slide-art img { height: 170px; }
   .hero-sub { margin: 14px 0 24px; font-size: 14px; }
