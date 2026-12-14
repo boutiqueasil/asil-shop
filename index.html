@@ -53,20 +53,15 @@ body {
 .wrap { max-width: 1040px; margin: 0 auto; padding: 24px; background: var(--page); min-height: 100vh; }
 @media (min-width: 768px) { .wrap { padding: 36px; } }
 
-.brand { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 14px 0 10px; text-align: center; }
-.bow { display:block }
 .cover { height: auto; aspect-ratio: 16/9; object-fit: cover; }
 header .intro { text-align:center; margin-left:auto; margin-right:auto }
 .logo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
 .asil { color: var(--teal-dark); font-weight: 800; letter-spacing: 1px; white-space: nowrap; }
-.brand h1 { margin: 0 !important; }
 .thumb { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #fff; border-radius: 8px; display: block; }
 header h1 { font-family: 'Playfair Display', Georgia, serif; letter-spacing: .5px; font-size: 32px; font-weight: 800; margin: 8px 0 4px; }
 header .fact { color: var(--teal); font-weight: 700; margin: 0 0 12px; }
 header .intro { color: var(--ink-2); margin: 0 0 20px; max-width: 640px; }
 
-.chlink { display: flex; width: fit-content; align-items: center; gap: 6px; margin: 2px auto 0; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--hairline); background: #fff; color: var(--teal-dark); font-size: 13px; font-weight: 700; text-decoration: none; line-height: 1.4; }
-.chlink:hover { border-color: var(--teal); }
 .hero { width: 100%; border-radius: 20px; display: block; }
 .hero-note { color: var(--ink-2); font-size: 12px; margin: 6px 2px 0; }
 
@@ -194,8 +189,6 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--hairli
 .card.tap { cursor: pointer; }
 .size-sel { width: 100%; padding: 8px 10px; font: inherit; font-size: 13px; border: 1px solid var(--hairline); border-radius: 10px; background: #fff; color: var(--ink); min-height: 40px; }
 
-.about p { color: var(--ink-2); margin: 0 0 10px; }
-.about .brandline { color: var(--teal-dark); font-weight: 700; }
 dl.faq { margin: 0; }
 dl.faq dt { font-weight: 700; margin: 14px 0 4px; }
 dl.faq dd { margin: 0 0 10px; color: var(--ink-2); }
@@ -276,20 +269,30 @@ details.catlist summary { cursor: pointer; font-weight: 700; color: var(--teal-d
 }
 
 /* ---- warm hero (added) ---- */
-.hero2 { position: relative; width: 100%; height: 550px; overflow: hidden; margin: 0; background: var(--sand); }
-.hero2 picture { display: block; width: 100%; height: 100%; }
-.hero2-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.hero2 { position: relative; width: 100%; margin: 0; background: var(--sand); }
+.hero2-media { position: relative; width: 100%; height: min(560px, 56.25vw); overflow: hidden; }
+.hero2-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left 22%; }
 header { text-align: center; }
-header h1.wordmark { font-family: 'Great Vibes', 'Playfair Display', Georgia, cursive; font-weight: 400; letter-spacing: .5px;
-  font-size: clamp(44px, 6.4vw, 74px); line-height: 1.25; margin: 6px 0 10px; color: var(--ink); }
-.hero2-eyebrow { font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--teal-dark); margin: 0 0 10px; }
-.hero2-sub { color: var(--ink-2); font-size: 15px; line-height: 1.9; margin: 0 auto 20px; max-width: 46ch; }
-.btn-outline { display: inline-block; border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px; padding: 11px 28px; font-size: 14px; text-decoration: none; }
-.btn-outline:hover { background: var(--ink); color: var(--page); }
+.hero2 h1.wordmark { font-family: 'Great Vibes', 'Playfair Display', Georgia, cursive; font-weight: 400; letter-spacing: .5px;
+  font-size: clamp(46px, 5.2vw, 84px); line-height: 1.2; margin: 0 0 8px; color: var(--ink); }
+/* desktop: the brand block sits in the empty area on the right of the photo */
+.hero2-in { position: absolute; top: 0; right: 0; height: 100%; width: 50%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; padding: 0 3vw; }
+.hero2-bow { display: block; margin: 0 auto 6px; }
+.hero2-in .chlink { display: inline-flex; align-items: center; gap: 6px; margin: 12px auto 18px; padding: 8px 20px;
+  border-radius: 999px; border: 1px solid var(--hairline); background: rgba(255,255,255,.72); color: var(--teal-dark);
+  font-size: 13px; font-weight: 700; text-decoration: none; line-height: 1.4; }
+.hero2-in .chlink:hover { border-color: var(--teal); background: #fff; }
+.hero2-para { color: var(--ink-2); font-size: 14px; line-height: 1.95; margin: 0 auto 6px; max-width: 42ch; }
+.hero2-in .brandline { color: var(--teal-dark); font-weight: 700; font-size: 13.5px; margin: 8px 0 0; letter-spacing: .01em; }
 @media (max-width: 720px) {
-  .hero2 { height: 640px; }
-  .hero2-img { object-position: 44% 18%; }
-  .hero2-sub { font-size: 14px; }
+  /* mobile: same photo, girl kept on the left, the brand block goes under the photo */
+  .hero2-media { height: 460px; }
+  .hero2-img { object-position: left center; }
+  .hero2-in { position: static; width: auto; height: auto; padding: 22px 18px 4px; }
+  .hero2 h1.wordmark { font-size: 48px; }
+  .hero2-para { font-size: 13.5px; }
+  .hero2-in .chlink { margin: 10px auto 14px; }
 }
 /* equalise the price block so the discount row never shifts the button */
 .card-foot .pblock { min-height: 22px; display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 6px; flex-wrap: nowrap; }
@@ -311,29 +314,19 @@ header h1.wordmark { font-family: 'Great Vibes', 'Playfair Display', Georgia, cu
 </head>
 <body>
 <noscript><h2>بوتيك أسيل | Boutique Asil</h2><p>بوتيك أسيل (BoutiQue aSiL): ميكب، عناية بالبشرة والشعر والجسم، عطور وبادي سبلاش وبوكسات هدايا. اختاري بالاسم أو الكود واطلبي أونلاين على واتساب.</p><p>الأقسام: بوكسات وهدايا، عناية بالجسم، عطور وبادي سبلاش، بلاشر وهايلايتر، اي شادو، حواجب، عناية بالقدم، باليت ميكب، شفاه وتنت، عناية بالشعر، عناية بالبشرة، عناية بالفم، ايلاينر وكحل، إزالة الشعر، فرش وأدوات ميكب، فاونديشن وكونسيلر، ماسكرا ورموش، برايمر وبودرة، منظمات وشنط.</p></noscript>
-<div class="hero2">
-  <picture>
-    <source media="(max-width: 720px)" srcset="hero-girl.jpg">
-    <img class="hero2-img" src="hero-banner.jpg" alt="" width="1344" height="756" fetchpriority="high" decoding="async">
-  </picture>
-</div>
-<div class="wrap">
-  <header>
-    <div class="brand"><svg class="bow" viewBox="0 0 64 40" width="34" height="21" aria-hidden="true"><path d="M32 20C24 6 8 2 4 10c-3 7 6 15 28 10z" fill="#e8a0ad"/><path d="M32 20c8-14 24-18 28-10 3 7-6 15-28 10z" fill="#e8a0ad"/><path d="M32 20C22 28 12 36 8 34c-3-2 4-10 24-14zM32 20c10 8 20 16 24 14 3-2-4-10-24-14z" fill="#d6808f"/><ellipse cx="32" cy="20" rx="6" ry="5.5" fill="#c4647a"/></svg></div>
+<header class="hero2">
+  <div class="hero2-media">
+    <img class="hero2-img" src="hero-wide.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero2-in">
+    <svg class="hero2-bow" viewBox="0 0 64 40" width="38" height="24" aria-hidden="true"><path d="M32 20C24 6 8 2 4 10c-3 7 6 15 28 10z" fill="#e8a0ad"/><path d="M32 20c8-14 24-18 28-10 3 7-6 15-28 10z" fill="#e8a0ad"/><path d="M32 20C22 28 12 36 8 34c-3-2 4-10 24-14zM32 20c10 8 20 16 24 14 3-2-4-10-24-14z" fill="#d6808f"/><ellipse cx="32" cy="20" rx="6" ry="5.5" fill="#c4647a"/></svg>
     <h1 class="wordmark">BoutiQue aSiL</h1>
-    <p class="hero2-eyebrow">Your Beauty, Our Priority</p>
-    <p class="hero2-sub">ميكب وعناية بالبشرة والشعر والجسم وعطور وبوكسات هدايا. كل منتج بكوده، والطلب على واتساب.</p>
-    <a class="btn btn-outline" href="#products">تسوقي الآن</a>
     <a class="chlink" href="https://whatsapp.com/channel/0029VbEv0Dw42DcexGceo53b" target="_blank" rel="noreferrer">تابعي قناتنا</a>
-  </header>
-
-
-  <section class="about">
-    <p>أهلاً بيكي في بوتيك أسيل. عندنا مكياج الوجه والعيون والشفايف، وعناية بالبشرة والشعر والجسم، وعطور، وأدوات ومنظمات، وبوكسات هدايا.</p>
-    <p>كل منتج له كود، دوّري عليه بالكود أو بالاسم وشوفي صوره وسعره. الطلب بيتم على واتساب، والتوصيل لأقرب محطة مترو ليكي.</p>
+    <p class="hero2-para">أهلاً بيكي في بوتيك أسيل. عندنا مكياج الوجه والعيون والشفايف، وعناية بالبشرة والشعر والجسم، وعطور، وأدوات ومنظمات، وبوكسات هدايا.</p>
     <p class="brandline">Boutique Asil — Your Beauty, Our Priority</p>
-  </section>
-
+  </div>
+</header>
+<div class="wrap">
   <section>
     <h2>إزاي تطلب</h2>
     <ol class="steps">
