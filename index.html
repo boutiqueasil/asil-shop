@@ -24,13 +24,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ink: #251f21;
-  --ink-2: #585254;
-  --hairline: #eae9ea;
-  --teal: #73a89a;
-  --teal-dark: #5d9184;
-  --sand: #f4efec;
-  --page: #ffffff;
+  /* warm sand palette (variant A) */
+  --ink: #2E2622;
+  --ink-2: #6E6058;
+  --hairline: #E7DAC8;
+  --teal: #C9A88F;
+  --teal-dark: #A8795F;
+  --sand: #F1E6D9;
+  --page: #FBF6EF;
+  --rose: #D9A0A8;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -198,6 +200,95 @@ details.catlist summary { cursor: pointer; font-weight: 700; color: var(--teal-d
 .catgroup li { font-size: 13px; color: var(--ink-2); padding: 3px 0; break-inside: avoid; }
 .catgroup a { color: var(--ink-2); text-decoration: none; }
 .catgroup a:hover { color: var(--teal-dark); text-decoration: underline; }
+
+/* ---- categories circles (added) ---- */
+.cats { margin: 30px 0 4px; }
+.catcircles { display: flex; gap: 16px; overflow-x: auto; padding: 6px 2px 12px; scrollbar-width: none; }
+.catcircles::-webkit-scrollbar { display: none; }
+.catc { flex: 0 0 auto; width: 88px; display: flex; flex-direction: column; align-items: center; gap: 7px;
+  background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+.catc-img { width: 78px; height: 78px; border-radius: 50%; overflow: hidden; background: var(--sand); display: block;
+  box-shadow: 0 0 0 1px var(--hairline); transition: box-shadow .25s ease; }
+.catc-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.catc:hover .catc-img, .catc.on .catc-img { box-shadow: 0 0 0 2px var(--teal); }
+.catc:hover .catc-img img { transform: scale(1.08); }
+.catc b { font-size: 11.5px; line-height: 1.45; font-weight: 600; text-align: center; color: var(--ink); }
+.catc span { font-size: 10px; color: var(--ink-2); }
+@media (max-width: 520px) { .catc { width: 76px; } .catc-img { width: 66px; height: 66px; } .catc b { font-size: 11px; } }
+
+/* ---- floating whatsapp (added) ---- */
+.wa-float { position: fixed; inset-inline-start: 16px; bottom: 20px; z-index: 60; width: 50px; height: 50px;
+  border-radius: 50%; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,.18); transition: transform .25s ease; }
+.wa-float:hover { transform: scale(1.06); }
+.wa-float svg { width: 26px; height: 26px; display: block; }
+@media (max-width: 520px) { .wa-float { width: 46px; height: 46px; bottom: 16px; } }
+
+/* ---- footer (added) ---- */
+.site-footer { margin-top: 44px; padding-top: 26px; border-top: 1px solid var(--hairline); color: var(--ink-2); font-size: 13px; }
+.ftr-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
+.ftr-logo { font-size: 20px; letter-spacing: .3em; color: var(--ink); font-weight: 700; }
+.ftr-brand p { margin: 10px 0 14px; line-height: 1.9; max-width: 34ch; }
+.ftr-soc { display: flex; gap: 10px; }
+.ftr-soc a { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--hairline); border-radius: 50%; color: var(--ink-2); transition: color .2s, border-color .2s; }
+.ftr-soc a:hover { color: var(--teal-dark); border-color: var(--teal); }
+.ftr-soc svg { width: 15px; height: 15px; display: block; }
+.ftr-col h4 { margin: 4px 0 12px; font-size: 13px; color: var(--ink); font-weight: 700; }
+.ftr-col a { display: block; color: var(--ink-2); text-decoration: none; padding: 5px 0; }
+.ftr-col a:hover { color: var(--teal-dark); text-decoration: underline; }
+.ftr-end { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--hairline); font-size: 12px; }
+.ftr-note { margin: 10px 0 0; font-size: 12px; line-height: 1.9; }
+@media (max-width: 720px) { .ftr-top { grid-template-columns: 1fr 1fr; gap: 22px; } .ftr-brand { grid-column: 1 / -1; } }
+
+/* ---- unified product cards (added) ---- */
+.grid { align-items: stretch; }
+.card { height: 100%; }
+.card .gwrap, .card .gtrack { border-radius: 8px; }
+.card .thumb { aspect-ratio: 1 / 1; height: auto; object-fit: cover; width: 100%; display: block; }
+.card-name { height: 42px; min-height: 42px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.card-meta { height: 18px; min-height: 18px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.size-sel { height: 40px; margin: 0; }
+.card-foot { margin-top: auto; min-height: 30px; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 6px; }
+.card-foot .pblock { flex: 1 1 auto; min-width: 0; }
+.card-foot .pline { flex-wrap: nowrap; overflow: hidden; }
+.card-foot .was { font-size: 12px; padding: 1px 6px; }
+.card-foot .off { font-size: 10.5px; padding: 1px 6px; }
+.card-foot .price { font-size: 15px; white-space: nowrap; }
+.card-foot .code { font-size: 11px; white-space: nowrap; flex: 0 0 auto; }
+.add-btn { margin-top: 6px; width: 100%; }
+@media (max-width: 520px) {
+  .card { padding: 10px; }
+  .card-name { font-size: 13px; height: 40px; min-height: 40px; }
+  .card-foot .price { font-size: 14px; }
+  .card-foot .was { font-size: 11px; }
+  .card-foot .off { font-size: 10px; }
+  .card-foot .code { font-size: 10px; }
+}
+
+/* ---- warm hero (added) ---- */
+.hero2 { display: grid; grid-template-columns: 1.05fr .95fr; gap: 34px; align-items: center; margin: 6px 0 22px; }
+.hero2-eyebrow { font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--teal-dark); margin: 0 0 12px; }
+.hero2-h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(30px, 4vw, 44px); line-height: 1.3; margin: 0 0 14px; color: var(--ink); }
+.hero2-sub { color: var(--ink-2); font-size: 15px; line-height: 1.9; margin: 0 0 22px; max-width: 38ch; }
+.btn-outline { border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px; padding: 11px 28px; font-size: 14px; }
+.btn-outline:hover { background: var(--ink); color: var(--page); }
+.hero2-art { position: relative; }
+.hero2-art img { width: 100%; aspect-ratio: 1 / 1; max-height: 470px; object-fit: cover; display: block; border-radius: 220px 220px 14px 14px; background: var(--sand); }
+@media (max-width: 720px) {
+  .hero2 { grid-template-columns: 1fr; gap: 20px; }
+  .hero2-art img { aspect-ratio: 4 / 3; border-radius: 130px 130px 12px 12px; }
+  .hero2-sub { font-size: 14px; }
+}
+/* equalise the price block so the discount row never shifts the button */
+.card-foot .pblock { min-height: 22px; display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 6px; flex-wrap: nowrap; }
+.card-foot .prow { min-height: 0; margin: 0; }
+.card-foot .pline { min-height: 0; flex-wrap: nowrap; }
+@media (max-width: 640px) {
+  .card-foot { flex-wrap: wrap; min-height: 40px; align-content: flex-start; row-gap: 2px; }
+  .card-foot .pblock { flex: 1 1 100%; }
+  .card-foot .code { flex: 1 1 100%; }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "إزاي أطلب من بوتيك أسيل؟", "acceptedAnswer": {"@type": "Answer", "text": "دوّري على المنتج بالاسم أو الكود، دوسي «أضف للسلة»، وبعدين افتحي السلة وابعتي طلبك على واتساب. هنرد عليكي نأكد الطلب وميعاد التوصيل."}}, {"@type": "Question", "name": "التوصيل بكام وبيوصل فين؟", "acceptedAnswer": {"@type": "Answer", "text": "التوصيل بـ ٤٠ جنيه لأقرب محطة مترو ليكي."}}, {"@type": "Question", "name": "في دفع من الموقع؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ، الموقع للطلب بس. الدفع بنتفق عليه معاكي على واتساب."}}, {"@type": "Question", "name": "يعني إيه كود المنتج؟", "acceptedAnswer": {"@type": "Answer", "text": "كل منتج عندنا له رقم اسمه الكود، زي 175 أو 191. لو شفتي كود في بوست على القناة، اكتبيه في خانة البحث وهيظهرلك المنتج على طول."}}, {"@type": "Question", "name": "عندكم بوكسات هدايا؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، عندنا بوكسات هدايا جاهزة، هتلاقيها في قسم «بوكسات وهدايا»."}}]}</script>
 </head>
@@ -205,9 +296,19 @@ details.catlist summary { cursor: pointer; font-weight: 700; color: var(--teal-d
 <noscript><h2>بوتيك أسيل | Boutique Asil</h2><p>بوتيك أسيل (BoutiQue aSiL): ميكب، عناية بالبشرة والشعر والجسم، عطور وبادي سبلاش وبوكسات هدايا. اختاري بالاسم أو الكود واطلبي أونلاين على واتساب.</p><p>الأقسام: بوكسات وهدايا، عناية بالجسم، عطور وبادي سبلاش، بلاشر وهايلايتر، اي شادو، حواجب، عناية بالقدم، باليت ميكب، شفاه وتنت، عناية بالشعر، عناية بالبشرة، عناية بالفم، ايلاينر وكحل، إزالة الشعر، فرش وأدوات ميكب، فاونديشن وكونسيلر، ماسكرا ورموش، برايمر وبودرة، منظمات وشنط.</p></noscript>
 <div class="wrap">
   <header>
-    <img class="hero cover" src="cover.jpg" alt="Boutique Asil - Your Beauty, Our Priority" width="960" height="540">
     <div class="brand"><svg class="bow" viewBox="0 0 64 40" width="40" height="25" aria-hidden="true"><path d="M32 20C24 6 8 2 4 10c-3 7 6 15 28 10z" fill="#e8a0ad"/><path d="M32 20c8-14 24-18 28-10 3 7-6 15-28 10z" fill="#e8a0ad"/><path d="M32 20C22 28 12 36 8 34c-3-2 4-10 24-14zM32 20c10 8 20 16 24 14 3-2-4-10-24-14z" fill="#d6808f"/><ellipse cx="32" cy="20" rx="6" ry="5.5" fill="#c4647a"/></svg><h1>Boutique Asil</h1></div>
     <a class="chlink" href="https://whatsapp.com/channel/0029VbEv0Dw42DcexGceo53b" target="_blank" rel="noreferrer">تابعي قناتنا</a>
+    <div class="hero2">
+      <div class="hero2-txt">
+        <p class="hero2-eyebrow">Your Beauty, Our Priority</p>
+        <h1 class="hero2-h1">بوتيك أسيل</h1>
+        <p class="hero2-sub">ميكب وعناية بالبشرة والشعر والجسم وعطور وبوكسات هدايا. كل منتج بكوده، والطلب على واتساب.</p>
+        <a class="btn btn-outline" href="#products">تسوقي الآن</a>
+      </div>
+      <div class="hero2-art">
+        <img src="hero.jpg" alt="" width="900" height="1125" fetchpriority="high" decoding="async">
+      </div>
+    </div>
   </header>
 
   <section class="about">
@@ -227,7 +328,12 @@ details.catlist summary { cursor: pointer; font-weight: 700; color: var(--teal-d
 
   
 
-  <section>
+  <section class="cats" id="cats">
+    <h2>الأقسام</h2>
+    <div class="catcircles" id="catCircles" role="group" aria-label="الأقسام"></div>
+  </section>
+
+  <section id="products">
     <input class="search" id="search" type="search" placeholder="دوّري بالاسم أو الكود" aria-label="دوّري بالاسم أو الكود">
     <h2 style="margin-top:22px">المنتجات</h2>
     <div class="chips" id="chips" role="group" aria-label="الأقسام"></div>
@@ -559,8 +665,40 @@ details.catlist summary { cursor: pointer; font-weight: 700; color: var(--teal-d
       </div>
     </details>
   </section>
-  <footer>الأسعار من شيت منتجات أسيل يوم ٢٨ نوفمبر ٢٠٢٦ وهي أسعار البيع. التوصيل لأقرب محطة مترو ليكي بـ ٤٠ جنيه. الطلب بيتم كله على واتساب، ومفيش دفع من الموقع.</footer>
+  <footer class="site-footer">
+    <div class="ftr-top">
+      <div class="ftr-brand">
+        <div class="ftr-logo">ASIL</div>
+        <p>بوتيك أسيل — ميكب وعناية وعطور. الطلب على واتساب، والتوصيل ٤٠ جنيه لأقرب محطة مترو.</p>
+        <div class="ftr-soc">
+          <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.9 21v-7.3h2.3l.4-2.9h-2.7V9c0-.8.2-1.4 1.4-1.4h1.4V5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8.5v2.9h2.3V21z"/></svg></a>
+          <a href="https://t.me/BoutiQueasia" target="_blank" rel="noreferrer" aria-label="تليجرام"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.2 4.4 2.9 11.5c-.9.3-.9 1.5.1 1.7l4.4 1.2 1.7 5.1c.2.7 1.1.8 1.6.3l2.4-2.4 4.6 3.4c.6.4 1.4.1 1.6-.6l3.1-14.7c.2-.9-.6-1.6-1.2-1.1zM9.2 14.1l8.6-5.9-7.3 6.6-.3 3z"/></svg></a>
+          <a href="https://www.instagram.com/boutiqueasil.shop" target="_blank" rel="noreferrer" aria-label="إنستجرام"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4.1"/></g><circle cx="17.1" cy="6.9" r="1" fill="currentColor"/></svg></a>
+          <a href="https://wa.me/201019383063" target="_blank" rel="noreferrer" aria-label="واتساب"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.22.85.86-3.14-.2-.32a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.34-8.24 8.34zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg></a>
+        </div>
+      </div>
+      <div class="ftr-col">
+        <h4>تسوقي</h4>
+        <a href="#products">كل المنتجات</a>
+        <a href="#products">وصل حديثًا</a>
+        <a href="#products">العروض</a>
+        <a href="#cats">الأقسام</a>
+      </div>
+      <div class="ftr-col">
+        <h4>تواصلي معانا</h4>
+        <a href="https://wa.me/201019383063" target="_blank" rel="noreferrer">واتساب</a>
+        <a href="https://t.me/BoutiQueasia" target="_blank" rel="noreferrer">قناة تليجرام</a>
+        <a href="https://whatsapp.com/channel/0029VbEv0Dw42DcexGceo53b" target="_blank" rel="noreferrer">قناة واتساب</a>
+        <a href="https://www.instagram.com/boutiqueasil.shop" target="_blank" rel="noreferrer">إنستجرام</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">فيسبوك</a>
+      </div>
+    </div>
+    <div class="ftr-end"><span>Boutique Asil</span><span>توصيل ٤٠ جنيه لأقرب محطة مترو</span></div>
+    <p class="ftr-note">الأسعار من شيت منتجات أسيل يوم ٢٨ نوفمبر ٢٠٢٦ وهي أسعار البيع. التوصيل لأقرب محطة مترو ليكي بـ ٤٠ جنيه. الطلب بيتم كله على واتساب، ومفيش دفع من الموقع.</p>
+  </footer>
 </div>
+
+<a class="wa-float" href="https://wa.me/201019383063?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC" target="_blank" rel="noreferrer" aria-label="اسألي على واتساب"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.22.85.86-3.14-.2-.32a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.34-8.24 8.34zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg></a>
 
 <dialog id="cartDlg" aria-label="سلة الطلب">
   <div class="dlg-head">
@@ -665,6 +803,45 @@ function renderChips() {
     b.className = 'chip' + (cat === c ? ' on' : '');
     b.textContent = `${c} (${egp(c === ALL ? PRODUCTS.length : catCounts[c] || 0)})`;
     b.onclick = () => { cat = c; renderChips(); renderGrid(); };
+    el.appendChild(b);
+  });
+  renderCatCircles();
+}
+
+function renderCatCircles() {
+  const el = document.getElementById('catCircles');
+  if (!el) return;
+  el.innerHTML = '';
+  CATEGORIES.forEach(c => {
+    const first = PRODUCTS.find(p => p.cat === c && p.img) || PRODUCTS.find(p => p.cat === c);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'catc' + (cat === c ? ' on' : '');
+    b.setAttribute('aria-label', c);
+    const th = document.createElement('span');
+    th.className = 'catc-img';
+    if (first) {
+      const im = document.createElement('img');
+      im.alt = '';
+      im.loading = 'lazy';
+      im.decoding = 'async';
+      im.width = 160; im.height = 160;
+      im.src = (first.img || ('img/' + (first.ph || first.code) + '.jpg')) + vq();
+      th.appendChild(im);
+    }
+    const t = document.createElement('b');
+    t.textContent = c;
+    const n = document.createElement('span');
+    n.textContent = egp(catCounts[c] || 0) + ' منتج';
+    b.appendChild(th); b.appendChild(t); b.appendChild(n);
+    b.onclick = () => {
+      cat = c;
+      q = '';
+      document.getElementById('search').value = '';
+      renderChips();
+      renderGrid();
+      document.getElementById('products').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
     el.appendChild(b);
   });
 }
@@ -956,7 +1133,7 @@ fetch('data.json?v=' + Date.now()).then(r => r.json()).then(data => {
   CATEGORIES = data.categories;
   PRODUCTS.forEach(p => { catCounts[p.cat] = (catCounts[p.cat] || 0) + 1; });
   
-  renderChips(); renderGrid(); renderCartBar(); openFromHash();
+  renderChips(); renderGrid(); renderCatCircles(); renderCartBar(); openFromHash();
 });
 
 let searchTimer = null;
