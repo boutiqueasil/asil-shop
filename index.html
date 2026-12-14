@@ -275,10 +275,10 @@ details.catlist summary { cursor: pointer; font-weight: 700; color: var(--teal-d
 .btn-outline { border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px; padding: 11px 28px; font-size: 14px; }
 .btn-outline:hover { background: var(--ink); color: var(--page); }
 .hero2-art { position: relative; }
-.hero2-art img { width: 100%; aspect-ratio: 1 / 1; max-height: 470px; object-fit: cover; display: block; border-radius: 220px 220px 14px 14px; background: var(--sand); }
+.hero2-art img { width: 100%; aspect-ratio: 3 / 4; max-height: 560px; object-fit: cover; object-position: center 12%; display: block; border-radius: 220px 220px 14px 14px; background: var(--sand); }
 @media (max-width: 720px) {
   .hero2 { grid-template-columns: 1fr; gap: 20px; }
-  .hero2-art img { aspect-ratio: 4 / 3; border-radius: 130px 130px 12px 12px; }
+  .hero2-art img { aspect-ratio: 4 / 5; object-position: center 10%; border-radius: 130px 130px 12px 12px; }
   .hero2-sub { font-size: 14px; }
 }
 /* equalise the price block so the discount row never shifts the button */
@@ -307,7 +307,7 @@ details.catlist summary { cursor: pointer; font-weight: 700; color: var(--teal-d
         <a class="btn btn-outline" href="#products">تسوقي الآن</a>
       </div>
       <div class="hero2-art">
-        <img src="hero.jpg" alt="" width="900" height="1125" fetchpriority="high" decoding="async">
+        <img src="hero-girl.jpg" alt="بوتيك أسيل" width="864" height="1152" fetchpriority="high" decoding="async">
       </div>
     </div>
   </header>
