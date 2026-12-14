@@ -34,13 +34,16 @@
 :root {
   /* warm sand palette (variant A) */
   --ink: #2E2622;
-  --ink-2: #6E6058;
-  --hairline: #E7DAC8;
+  --ink-2: #6A5B52;
+  --hairline: #E6D5C0;
   --teal: #C9A88F;
   --teal-dark: #A8795F;
   --sand: #F1E6D9;
-  --page: #FBF6EF;
+  --page: #F1E6D9;
+  --card: #F7EFE4;
+  --card-2: #F4EADD;
   --rose: #D9A0A8;
+  --rose-soft: #F7E2DA;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -57,7 +60,7 @@ body {
 header .intro { text-align:center; margin-left:auto; margin-right:auto }
 .logo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
 .asil { color: var(--teal-dark); font-weight: 800; letter-spacing: 1px; white-space: nowrap; }
-.thumb { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #fff; border-radius: 8px; display: block; }
+.thumb { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #F9F3E9; border-radius: 8px; display: block; }
 header h1 { font-family: 'Playfair Display', Georgia, serif; letter-spacing: .5px; font-size: 32px; font-weight: 800; margin: 8px 0 4px; }
 header .fact { color: var(--teal); font-weight: 700; margin: 0 0 12px; }
 header .intro { color: var(--ink-2); margin: 0 0 20px; max-width: 640px; }
@@ -72,7 +75,7 @@ ol.steps li { counter-increment: step; padding: 10px 0; border-bottom: 1px solid
 ol.steps li::before { content: counter(step); color: var(--ink-2); font-weight: 500; flex: 0 0 auto; }
 ol.steps li:last-child { border-bottom: none; }
 
-.search { width: 100%; padding: 12px 16px; font: inherit; border: 1px solid var(--hairline); border-radius: 12px; margin-bottom: 12px; }
+.search { width: 100%; padding: 12px 16px; font: inherit; border: 1px solid var(--hairline); border-radius: 12px; margin-bottom: 12px; background: var(--card); color: var(--ink); }
 .search:focus { outline: 2px solid var(--teal); border-color: var(--teal); }
 
 .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; scrollbar-width: thin; }
@@ -81,18 +84,18 @@ ol.steps li:last-child { border-bottom: none; }
   border: 1px solid var(--hairline); background: transparent; color: var(--ink-2);
   font: inherit; cursor: pointer; white-space: nowrap;
 }
-.chip.on { border-color: var(--teal); color: var(--teal-dark); font-weight: 700; }
+.chip.on { border-color: var(--teal); color: var(--teal-dark); font-weight: 700; background: var(--card); }
 
 .count { color: var(--ink-2); font-size: 13px; margin: 4px 0 12px; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 @media (min-width: 768px) { .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; } }
-.card { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--hairline); border-radius: 12px; padding: 12px; content-visibility: auto; contain-intrinsic-size: auto 300px; }
+.card { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--hairline); border-radius: 12px; padding: 12px; background: var(--card); box-shadow: 0 1px 0 rgba(120,86,64,.03), 0 10px 24px -20px rgba(120,86,64,.45); content-visibility: auto; contain-intrinsic-size: auto 300px; }
 .card-name { font-weight: 700; font-size: 14px; line-height: 1.5; }
 .card-meta { color: var(--ink-2); font-size: 12px; min-height: 18px; }
 .card-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .pblock{display:block;min-width:0;flex:1 1 auto}.prow{display:block;margin-bottom:1px;line-height:1.2}.pline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-start}
-.was { color: #6b6163; text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: #c9bfc2; font-size: 18px; font-weight: 700; display: inline-block; vertical-align: middle; white-space: nowrap; background: #f1eced; border-radius: 7px; padding: 2px 8px; }
+.was { color: #6b6163; text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: #c9bfc2; font-size: 18px; font-weight: 700; display: inline-block; vertical-align: middle; white-space: nowrap; background: #F6E7DC; border-radius: 7px; padding: 2px 8px; }
 .off { display: inline-block; vertical-align: middle; background: #c0243b; color: #fff; font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 7px; white-space: nowrap; line-height: 1.4; }
 .price { color: var(--teal-dark); font-weight: 700; }
 .code { color: var(--ink-2); font-size: 12px; }
@@ -118,14 +121,14 @@ ol.steps li:last-child { border-bottom: none; }
 .cartbar {
   position: sticky; bottom: 12px; z-index: 10;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  background: var(--page); border: 1px solid var(--hairline); border-radius: 999px;
+  background: var(--card); border: 1px solid var(--hairline); border-radius: 999px;
   padding: 10px 16px; margin-top: 16px; box-shadow: 0 4px 20px rgba(37,31,33,.12);
 }
 .cartbar .info { color: var(--ink-2); font-size: 14px; }
 
 dialog {
   border: none; border-radius: 16px; padding: 20px; width: min(480px, calc(100vw - 48px));
-  color: var(--ink); font-family: inherit;
+  color: var(--ink); font-family: inherit; background: var(--card);
 }
 dialog::backdrop { background: rgba(37,31,33,.4); }
 .dlg-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
@@ -174,8 +177,8 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--hairli
 .pdp-brand { font-weight: 800; font-size: 18px; }
 .pdp-body { max-width: 980px; margin: 0 auto; padding: 14px 16px 40px; display: grid; gap: 16px; }
 @media (min-width: 768px) { .pdp-body { grid-template-columns: 1fr 1fr; gap: 32px; padding-top: 28px; } }
-.pdp-body .gtrack .thumb { aspect-ratio: 1 / 1; max-height: 78vh; background: #fff; cursor: zoom-in; }
-.pdp-body .gwrap { background: #fff; border-radius: 12px; }
+.pdp-body .gtrack .thumb { aspect-ratio: 1 / 1; max-height: 78vh; background: #F9F3E9; cursor: zoom-in; }
+.pdp-body .gwrap { background: #F9F3E9; border-radius: 12px; }
 .pdp-name { font-size: 22px; font-weight: 800; margin: 0 0 6px; line-height: 1.4; }
 .pdp-price { font-size: 24px; font-weight: 800; color: var(--teal-dark); margin: 0 0 14px; }
 .pdp-label { font-size: 14px; color: var(--ink-2); margin: 14px 0 8px; }
@@ -187,7 +190,7 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--hairli
 .pdp-actions { display: grid; gap: 10px; margin-top: 18px; }
 .pdp-actions .btn { width: 100%; padding: 14px 16px; font-size: 16px; }
 .card.tap { cursor: pointer; }
-.size-sel { width: 100%; padding: 8px 10px; font: inherit; font-size: 13px; border: 1px solid var(--hairline); border-radius: 10px; background: #fff; color: var(--ink); min-height: 40px; }
+.size-sel { width: 100%; padding: 8px 10px; font: inherit; font-size: 13px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--card); color: var(--ink); min-height: 40px; }
 
 dl.faq { margin: 0; }
 dl.faq dt { font-weight: 700; margin: 14px 0 4px; }
@@ -228,7 +231,7 @@ details.catlist summary { cursor: pointer; font-weight: 700; color: var(--teal-d
 @media (max-width: 640px) { .site-footer { padding-bottom: 150px; } }
 
 /* ---- footer (added) ---- */
-.site-footer { margin-top: 44px; padding-top: 26px; border-top: 1px solid var(--hairline); color: var(--ink-2); font-size: 13px; }
+.site-footer { margin-top: 44px; padding: 26px 20px 20px; border-top: 1px solid var(--hairline); border-radius: 16px 16px 0 0; background: var(--card-2); color: var(--ink-2); font-size: 13px; }
 .ftr-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; margin-bottom: 26px; }
 .ftr-logo { font-size: 20px; letter-spacing: .3em; color: var(--ink); font-weight: 700; }
 .ftr-brand p { margin: 10px 0 14px; line-height: 1.9; max-width: 34ch; }
@@ -270,7 +273,8 @@ details.catlist summary { cursor: pointer; font-weight: 700; color: var(--teal-d
 
 /* ---- warm hero (added) ---- */
 .hero2 { position: relative; width: 100%; margin: 0; background: var(--sand); }
-.hero2-media { position: relative; width: 100%; height: min(560px, 56.25vw); overflow: hidden; }
+.hero2-media { position: relative; width: 100%; height: min(560px, 56.25vw); overflow: hidden; background: var(--rose-soft); }
+.hero2-media picture { display: block; width: 100%; height: 100%; }
 .hero2-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left 22%; }
 header { text-align: center; }
 .hero2 h1.wordmark { font-family: 'Great Vibes', 'Playfair Display', Georgia, cursive; font-weight: 400; letter-spacing: .5px;
@@ -280,16 +284,20 @@ header { text-align: center; }
   align-items: center; justify-content: center; text-align: center; padding: 0 3vw; }
 .hero2-bow { display: block; margin: 0 auto 6px; }
 .hero2-in .chlink { display: inline-flex; align-items: center; gap: 6px; margin: 12px auto 18px; padding: 8px 20px;
-  border-radius: 999px; border: 1px solid var(--hairline); background: rgba(255,255,255,.72); color: var(--teal-dark);
+  border-radius: 999px; border: 1px solid var(--hairline); background: rgba(249,243,233,.8); color: var(--teal-dark);
   font-size: 13px; font-weight: 700; text-decoration: none; line-height: 1.4; }
-.hero2-in .chlink:hover { border-color: var(--teal); background: #fff; }
+.hero2-in .chlink:hover { border-color: var(--teal); background: var(--card); }
 .hero2-para { color: var(--ink-2); font-size: 14px; line-height: 1.95; margin: 0 auto 6px; max-width: 42ch; }
 .hero2-in .brandline { color: var(--teal-dark); font-weight: 700; font-size: 13.5px; margin: 8px 0 0; letter-spacing: .01em; }
 @media (max-width: 720px) {
-  /* mobile: same photo, girl kept on the left, the brand block goes under the photo */
-  .hero2-media { height: 460px; }
-  .hero2-img { object-position: left center; }
-  .hero2-in { position: static; width: auto; height: auto; padding: 22px 18px 4px; }
+  /* mobile: same photo, girl kept on the left with her whole head in frame,
+     and the brand block sits on a warm band that flows out of the photo */
+  .hero2-media { height: 500px; }
+  .hero2-img { object-position: left top; }
+  .hero2-media::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 46px;
+    background: linear-gradient(to bottom, rgba(247,226,218,0), rgba(247,226,218,.92)); pointer-events: none; }
+  .hero2-in { position: static; width: auto; height: auto; padding: 24px 18px 26px;
+    background: linear-gradient(180deg, var(--rose-soft) 0%, #F5E8DC 55%, var(--sand) 100%); }
   .hero2 h1.wordmark { font-size: 48px; }
   .hero2-para { font-size: 13.5px; }
   .hero2-in .chlink { margin: 10px auto 14px; }
@@ -316,7 +324,10 @@ header { text-align: center; }
 <noscript><h2>بوتيك أسيل | Boutique Asil</h2><p>بوتيك أسيل (BoutiQue aSiL): ميكب، عناية بالبشرة والشعر والجسم، عطور وبادي سبلاش وبوكسات هدايا. اختاري بالاسم أو الكود واطلبي أونلاين على واتساب.</p><p>الأقسام: بوكسات وهدايا، عناية بالجسم، عطور وبادي سبلاش، بلاشر وهايلايتر، اي شادو، حواجب، عناية بالقدم، باليت ميكب، شفاه وتنت، عناية بالشعر، عناية بالبشرة، عناية بالفم، ايلاينر وكحل، إزالة الشعر، فرش وأدوات ميكب، فاونديشن وكونسيلر، ماسكرا ورموش، برايمر وبودرة، منظمات وشنط.</p></noscript>
 <header class="hero2">
   <div class="hero2-media">
-    <img class="hero2-img" src="hero-wide.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+    <picture>
+      <source media="(max-width: 720px)" srcset="hero-wide-mobile.jpg">
+      <img class="hero2-img" src="hero-wide.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+    </picture>
   </div>
   <div class="hero2-in">
     <svg class="hero2-bow" viewBox="0 0 64 40" width="38" height="24" aria-hidden="true"><path d="M32 20C24 6 8 2 4 10c-3 7 6 15 28 10z" fill="#e8a0ad"/><path d="M32 20c8-14 24-18 28-10 3 7-6 15-28 10z" fill="#e8a0ad"/><path d="M32 20C22 28 12 36 8 34c-3-2 4-10 24-14zM32 20c10 8 20 16 24 14 3-2-4-10-24-14z" fill="#d6808f"/><ellipse cx="32" cy="20" rx="6" ry="5.5" fill="#c4647a"/></svg>
