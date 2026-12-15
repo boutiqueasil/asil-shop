@@ -1073,7 +1073,7 @@ function renderCart() {
   wa.textContent = 'ابعتي الطلب على واتساب';
   const orderLines = cartItems().map(i =>
     `${i.p.nocode ? '' : `كود ${i.p.code} - `}${i.p.name}${i.size ? ` (${i.size})` : ''} × ${i.qty} = ${i.qty * i.price} جنيه`);
-  const text = `طلب من بوتيك أسيل 🛍\n\n${orderLines.join('\n')}\n\nالمجموع: ${t} جنيه\nتوصيل لأقرب محطة مترو: ${DELIVERY_FEE} جنيه\nالإجمالي: ${t + DELIVERY_FEE} جنيه\n\nالاسم:\nأقرب محطة مترو ليكي:`;
+  const text = `طلب من بوتيك أسيل |\n\n${orderLines.join('\n')}\n\nالمجموع: ${t} جنيه\nتوصيل لأقرب محطة مترو: ${DELIVERY_FEE} جنيه\nالإجمالي: ${t + DELIVERY_FEE} جنيه\n\nالاسم:\nأقرب محطة مترو ليكي:`;
   wa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
   body.appendChild(wa);
 
