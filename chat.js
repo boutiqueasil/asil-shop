@@ -3,17 +3,17 @@
   var ENDPOINT = 'https://asil-chat.boutiqueasil.workers.dev/chat';
   var started = false, busy = false, history = [];
   var css = ''
-  + '.asil-fab{position:fixed;right:16px;bottom:86px;width:50px;height:50px;border-radius:50%;border:0;cursor:pointer;'
+  + '.asil-fab{position:fixed;right:16px;bottom:calc(82px + var(--asil-lift, 0px));width:50px;height:50px;border-radius:50%;border:0;cursor:pointer;'
   + 'background:linear-gradient(135deg,#e0567a,#b8408f);box-shadow:0 6px 18px rgba(0,0,0,.22);z-index:2147483000;'
   + 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1;transition:transform .15s}'
   + '.asil-fab:active{transform:scale(.94)}'
   + '.asil-fab svg{width:20px;height:20px;fill:#fff;display:block}'
   + '.asil-fab .asil-ai{font:800 9px/1 Tajawal,system-ui,sans-serif;letter-spacing:.8px;color:#fff}'
-  + '@media(max-width:640px){.asil-fab{bottom:166px}}'
-  + '@media(max-width:520px){.asil-fab{width:46px;height:46px;bottom:162px}}'
+  + '@media(max-width:640px){.asil-fab{bottom:calc(162px + var(--asil-lift, 0px))}}'
+  + '@media(max-width:520px){.asil-fab{width:46px;height:46px;bottom:calc(158px + var(--asil-lift, 0px))}}'
   + '@media(max-width:520px){.asil-fab svg{width:18px;height:18px}}'
   + '@media(max-width:520px){.asil-fab .asil-ai{font-size:8.5px}}'
-  + '.asil-panel{position:fixed;right:16px;bottom:146px;width:340px;max-width:calc(100vw - 24px);height:460px;max-height:70vh;'
+  + '.asil-panel{position:fixed;right:16px;bottom:calc(146px + var(--asil-lift, 0px));width:340px;max-width:calc(100vw - 24px);height:460px;max-height:70vh;'
   + 'background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);z-index:2147483001;display:none;'
   + 'flex-direction:column;overflow:hidden;direction:rtl;font-family:inherit}'
   + '.asil-panel.open{display:flex}'
@@ -29,7 +29,7 @@
   + '.asil-in{flex:1;border:1px solid #ddd;border-radius:20px;padding:9px 12px;font-size:14px;font-family:inherit;outline:none}'
   + '.asil-send{border:0;border-radius:20px;background:#b8408f;color:#fff;padding:0 16px;font-size:14px;cursor:pointer;font-family:inherit}'
   + '.asil-send[disabled]{opacity:.5}'
-  + '@media(max-width:420px){.asil-panel{right:12px;left:12px;width:auto;bottom:218px;height:62vh}}';
+  + '@media(max-width:420px){.asil-panel{right:12px;left:12px;width:auto;bottom:calc(218px + var(--asil-lift, 0px));height:62vh}}';
 
   function el(tag, cls, txt) {
     var e = document.createElement(tag);
@@ -72,6 +72,27 @@
     foot.appendChild(input); foot.appendChild(send);
     panel.appendChild(head); panel.appendChild(body); panel.appendChild(foot);
     document.body.appendChild(fab); document.body.appendChild(panel);
+
+    // keep both floating circles clear of the sticky cart bar
+    var root = document.documentElement, rafPending = false;
+    function baseWaBottom() { return window.innerWidth <= 640 ? 100 : 20; }
+    function syncLift() {
+      rafPending = false;
+      var vh = window.innerHeight || root.clientHeight;
+      var bar = document.getElementById('cartbar');
+      var lift = 0;
+      if (bar) {
+        var r = bar.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < vh) {
+          lift = Math.max(0, Math.round((vh - r.top) + 12 - baseWaBottom()));
+        }
+      }
+      root.style.setProperty('--asil-lift', lift + 'px');
+    }
+    function queueLift() { if (!rafPending) { rafPending = true; requestAnimationFrame(syncLift); } }
+    window.addEventListener('scroll', queueLift, { passive: true });
+    window.addEventListener('resize', queueLift);
+    syncLift();
 
     function add(role, text) {
       var m = el('div', 'asil-msg ' + (role === 'user' ? 'asil-me' : 'asil-bot'), text);
