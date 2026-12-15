@@ -3,12 +3,17 @@
   var ENDPOINT = 'https://asil-chat.boutiqueasil.workers.dev/chat';
   var started = false, busy = false, history = [];
   var css = ''
-  + '.asil-fab{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;'
+  + '.asil-fab{position:fixed;right:16px;bottom:86px;width:50px;height:50px;border-radius:50%;border:0;cursor:pointer;'
   + 'background:linear-gradient(135deg,#e0567a,#b8408f);box-shadow:0 6px 18px rgba(0,0,0,.22);z-index:2147483000;'
-  + 'display:flex;align-items:center;justify-content:center;transition:transform .15s}'
+  + 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1;transition:transform .15s}'
   + '.asil-fab:active{transform:scale(.94)}'
-  + '.asil-fab svg{width:28px;height:28px;fill:#fff}'
-  + '.asil-panel{position:fixed;right:18px;bottom:88px;width:340px;max-width:calc(100vw - 24px);height:460px;max-height:70vh;'
+  + '.asil-fab svg{width:20px;height:20px;fill:#fff;display:block}'
+  + '.asil-fab .asil-ai{font:800 9px/1 Tajawal,system-ui,sans-serif;letter-spacing:.8px;color:#fff}'
+  + '@media(max-width:640px){.asil-fab{bottom:166px}}'
+  + '@media(max-width:520px){.asil-fab{width:46px;height:46px;bottom:162px}}'
+  + '@media(max-width:520px){.asil-fab svg{width:18px;height:18px}}'
+  + '@media(max-width:520px){.asil-fab .asil-ai{font-size:8.5px}}'
+  + '.asil-panel{position:fixed;right:16px;bottom:146px;width:340px;max-width:calc(100vw - 24px);height:460px;max-height:70vh;'
   + 'background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);z-index:2147483001;display:none;'
   + 'flex-direction:column;overflow:hidden;direction:rtl;font-family:inherit}'
   + '.asil-panel.open{display:flex}'
@@ -24,7 +29,7 @@
   + '.asil-in{flex:1;border:1px solid #ddd;border-radius:20px;padding:9px 12px;font-size:14px;font-family:inherit;outline:none}'
   + '.asil-send{border:0;border-radius:20px;background:#b8408f;color:#fff;padding:0 16px;font-size:14px;cursor:pointer;font-family:inherit}'
   + '.asil-send[disabled]{opacity:.5}'
-  + '@media(max-width:420px){.asil-panel{right:12px;left:12px;width:auto;bottom:84px;height:65vh}}';
+  + '@media(max-width:420px){.asil-panel{right:12px;left:12px;width:auto;bottom:218px;height:62vh}}';
 
   function el(tag, cls, txt) {
     var e = document.createElement(tag);
@@ -50,7 +55,7 @@
 
     var fab = el('button', 'asil-fab');
     fab.setAttribute('aria-label', 'اسألي بوتيك أسيل');
-    fab.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 3C6.9 3 3 6.4 3 10.6c0 2.4 1.3 4.5 3.4 5.9-.2 1-.8 2.1-1.7 3 1.9-.2 3.4-.9 4.5-1.6.9.2 1.8.3 2.8.3 5.1 0 9-3.4 9-7.6S17.1 3 12 3z"/></svg>';
+    fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.4 2.4l1.7 4.4 4.4 1.7-4.4 1.7-1.7 4.4-1.7-4.4L4.3 8.5l4.4-1.7 1.7-4.4z"/><path d="M17.9 13.6l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1 1-2.6z"/></svg><span class="asil-ai">AI</span>';
 
     var panel = el('div', 'asil-panel');
     var head = el('div', 'asil-head');
