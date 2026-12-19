@@ -342,13 +342,10 @@ section[id],div[id]{scroll-margin-top:104px}
 .brands{margin:6px 0 2px}
 .bmarq{overflow:hidden;position:relative;padding:5px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
 .bmarq-track{display:flex;width:max-content;animation:bmarq 34s linear infinite;will-change:transform}
-.bmarq.rev .bmarq-track{animation-direction:reverse;animation-duration:40s}
 .bm{display:inline-flex;align-items:center;font-weight:500;font-size:15px;letter-spacing:.02em;color:var(--ink);white-space:nowrap;padding:0 14px}
 .bm::after{content:"\25C6";font-size:6px;color:var(--rose);margin-inline-start:14px}
 @keyframes bmarq{from{transform:translateX(0)}to{transform:translateX(50%)}}
-.bgrid{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;padding:0;margin:14px 0 0}
-.bgrid li{border:1px solid var(--hairline);border-radius:999px;padding:8px 6px;text-align:center;font-size:12.5px;font-weight:500;color:var(--ink-2);background:var(--card)}
-@media(max-width:600px){.bm{font-size:14px;padding:0 12px}.bmarq-track{animation-duration:26s}.bmarq.rev .bmarq-track{animation-duration:30s}.bgrid{grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.bgrid li{font-size:12px;padding:7px 4px}}
+@media(max-width:600px){.bm{font-size:14px;padding:0 12px}.bmarq-track{animation-duration:26s}}
 @media(prefers-reduced-motion:reduce){.bmarq-track{animation:none}}
 
 /* ==== card badge + heart (added 19 Dec) ==== */
@@ -417,8 +414,6 @@ section[id],div[id]{scroll-margin-top:104px}
   <section class="brands" id="brands">
     <h2>البراندات</h2>
     <div class="bmarq" aria-hidden="true"><div class="bmarq-track"><span class="bm">هدي بيوتي</span><span class="bm">لطافه</span><span class="bm">شيجلام</span><span class="bm">روز بيري</span><span class="bm">سيفورا</span><span class="bm">عساف</span><span class="bm">إبراق</span><span class="bm">هدي بيوتي</span><span class="bm">لطافه</span><span class="bm">شيجلام</span><span class="bm">روز بيري</span><span class="bm">سيفورا</span><span class="bm">عساف</span><span class="bm">إبراق</span></div></div>
-    <div class="bmarq rev" aria-hidden="true"><div class="bmarq-track"><span class="bm">إبراق</span><span class="bm">عساف</span><span class="bm">سيفورا</span><span class="bm">روز بيري</span><span class="bm">شيجلام</span><span class="bm">لطافه</span><span class="bm">هدي بيوتي</span><span class="bm">إبراق</span><span class="bm">عساف</span><span class="bm">سيفورا</span><span class="bm">روز بيري</span><span class="bm">شيجلام</span><span class="bm">لطافه</span><span class="bm">هدي بيوتي</span></div></div>
-    <ul class="bgrid" aria-label="البراندات المتوفرة"><li>هدي بيوتي</li><li>لطافه</li><li>شيجلام</li><li>روز بيري</li><li>سيفورا</li><li>عساف</li><li>إبراق</li></ul>
   </section>
 
   <section id="products">
