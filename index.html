@@ -335,7 +335,7 @@ section[id],div[id]{scroll-margin-top:104px}
 @media(max-width:600px){.shead .wordmark{font-size:24px}}
 /* ==== card badge + heart (added 19 Dec) ==== */
 .card .gwrap{position:relative}
-.card-badge{position:absolute;top:6px;inset-inline-end:6px;background:var(--rose-soft);color:#9C4A57;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:999px;z-index:2;pointer-events:none}
+.card-badge{position:absolute;top:6px;inset-inline-end:6px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:20px;min-width:46px;padding:0 8px;background:var(--rose-soft);color:#9C4A57;font-size:10.5px;font-weight:700;line-height:1;letter-spacing:0;text-align:center;border-radius:999px;z-index:2;pointer-events:none}
 .card-fav{position:absolute;top:6px;inset-inline-start:6px;width:30px;height:30px;border-radius:50%;border:1px solid var(--hairline);background:rgba(255,255,255,.94);display:grid;place-items:center;color:#8B7A6C;z-index:2;padding:0;cursor:pointer}
 .card-fav.on{color:#C4737F;border-color:#E9C3C8}
 .card-fav svg{width:16px;height:16px}
@@ -1350,5 +1350,30 @@ document.addEventListener('click', e => {
 })();
 </script>
 </body>
-  <script src="chat.js?v=4" defer></script>
+  <script>
+(function(){
+  try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
+  var pause=new WeakMap();
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('.garrow'); if(!a) return;
+    var g=a.closest('.gwrap'); if(g) pause.set(g, Date.now()+9000);
+  },true);
+  setInterval(function(){
+    var vh=window.innerHeight, now=Date.now();
+    document.querySelectorAll('.card .gwrap').forEach(function(g){
+      var t=g.querySelector('.gtrack'); if(!t||t.children.length<2) return;
+      var r=g.getBoundingClientRect();
+      if(r.bottom<0||r.top>vh||r.height===0) return;
+      if((pause.get(g)||0)>now) return;
+      if(g.matches(':hover')) return;
+      var rtl=getComputedStyle(t).direction==='rtl';
+      var n=t.children.length;
+      var i=Math.round(Math.abs(t.scrollLeft)/t.clientWidth)+1;
+      if(i>=n) i=0;
+      t.scrollTo({left:i*t.clientWidth*(rtl?-1:1),behavior:'smooth'});
+    });
+  },3200);
+})();
+</script>
+<script src="chat.js?v=4" defer></script>
 </html>
