@@ -327,12 +327,14 @@ header { text-align: center; }
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 /* ==== sticky header (added 19 Dec) ==== */
 .shead{position:fixed;left:0;right:0;top:40px;z-index:55;background:rgba(241,230,217,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--hairline);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,box-shadow .2s ease}
-.shead-in{max-width:1040px;margin:0 auto;padding:9px 18px;display:flex;align-items:center;justify-content:center;gap:12px}
+.shead-in{max-width:1040px;margin:0 auto;padding:4px 18px;display:flex;align-items:center;justify-content:center;gap:12px}
+.shead-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.shead-mark{height:50px;width:50px;display:block;flex:0 0 auto;border-radius:50%}
 .shead a{text-decoration:none;color:inherit}
 .shead .wordmark{font-family:'Great Vibes','Playfair Display',Georgia,cursive;font-weight:400;letter-spacing:.5px;font-size:28px;margin:0;line-height:1.15;color:var(--ink)}
 .shead.on{opacity:1;transform:none;pointer-events:auto;box-shadow:0 6px 20px rgba(120,86,64,.14)}
 section[id],div[id]{scroll-margin-top:104px}
-@media(max-width:600px){.shead .wordmark{font-size:24px}}
+@media(max-width:600px){.shead .wordmark{font-size:24px}.shead-mark{height:44px;width:44px}.shead-brand{gap:8px}.shead-in{padding:3px 14px}}
 /* ==== card badge + heart (added 19 Dec) ==== */
 .card .gwrap{position:relative}
 .card-badge{position:absolute;top:6px;inset-inline-end:6px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:20px;min-width:46px;padding:0 8px;background:var(--rose-soft);color:#9C4A57;font-size:10.5px;font-weight:700;line-height:1;letter-spacing:0;text-align:center;border-radius:999px;z-index:2;pointer-events:none}
@@ -359,7 +361,7 @@ section[id],div[id]{scroll-margin-top:104px}
   </div>
 </div>
 <div class="shead" id="asilShead">
-  <div class="shead-in"><a href="#top" aria-label="بوتيك أسيل"><span class="wordmark">BoutiQue aSiL</span></a></div>
+  <div class="shead-in"><a href="#top" class="shead-brand" aria-label="بوتيك أسيل"><img class="shead-mark" src="img/logo-mark.png" alt="بوتيك أسيل" width="200" height="200" onerror="this.style.display='none'"><span class="wordmark">BoutiQue aSiL</span></a></div>
 </div>
 
 <noscript><h2>بوتيك أسيل | Boutique Asil</h2><p>بوتيك أسيل (BoutiQue aSiL): ميكب، عناية بالبشرة والشعر والجسم، عطور وبادي سبلاش وبوكسات هدايا. اختاري بالاسم أو الكود واطلبي أونلاين على واتساب.</p><p>الأقسام: بوكسات وهدايا، عناية بالجسم، عطور وبادي سبلاش، بلاشر وهايلايتر، اي شادو، حواجب، عناية بالقدم، باليت ميكب، شفاه وتنت، عناية بالشعر، عناية بالبشرة، عناية بالفم، ايلاينر وكحل، إزالة الشعر، فرش وأدوات ميكب، فاونديشن وكونسيلر، ماسكرا ورموش، برايمر وبودرة، منظمات وشنط.</p></noscript>
