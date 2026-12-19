@@ -317,10 +317,44 @@ header { text-align: center; }
   .card-foot .off { order: 4; flex: 0 0 auto; white-space: nowrap; }
   .card-foot .code { flex: 1 1 100%; }
 }
+
+/* ==== ticker (added 19 Dec) ==== */
+.ticker{position:sticky;top:0;z-index:60;background:var(--ink);color:var(--sand);overflow:hidden;padding:8px 0}
+.ticker-track{display:flex;white-space:nowrap;animation:asil-tick 34s linear infinite}
+.ticker-track span{font-size:12.5px;letter-spacing:.08em;padding:0 22px;line-height:1.5;position:relative}
+.ticker-track span::after{content:"\25C6";position:absolute;left:-4px;top:50%;transform:translateY(-50%);font-size:7px;opacity:.5}
+@keyframes asil-tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+/* ==== sticky header (added 19 Dec) ==== */
+.shead{position:fixed;left:0;right:0;top:40px;z-index:55;background:rgba(241,230,217,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--hairline);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,box-shadow .2s ease}
+.shead-in{max-width:1040px;margin:0 auto;padding:9px 18px;display:flex;align-items:center;justify-content:center;gap:12px}
+.shead a{text-decoration:none;color:inherit}
+.shead .wordmark{font-family:'Great Vibes','Playfair Display',Georgia,cursive;font-weight:400;letter-spacing:.5px;font-size:28px;margin:0;line-height:1.15;color:var(--ink)}
+.shead.on{opacity:1;transform:none;pointer-events:auto;box-shadow:0 6px 20px rgba(120,86,64,.14)}
+section[id],div[id]{scroll-margin-top:104px}
+@media(max-width:600px){.shead .wordmark{font-size:24px}}
+/* ==== card badge + heart (added 19 Dec) ==== */
+.card .gwrap{position:relative}
+.card-badge{position:absolute;top:6px;inset-inline-end:6px;background:var(--rose-soft);color:#9C4A57;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:999px;z-index:2;pointer-events:none}
+.card-fav{position:absolute;top:6px;inset-inline-start:6px;width:30px;height:30px;border-radius:50%;border:1px solid var(--hairline);background:rgba(255,255,255,.94);display:grid;place-items:center;color:#8B7A6C;z-index:2;padding:0;cursor:pointer}
+.card-fav.on{color:#C4737F;border-color:#E9C3C8}
+.card-fav svg{width:16px;height:16px}
+.card-foot .off{display:none}
+.card-foot .pblock{--cps:19px}
+@media(max-width:600px){.card-foot .pblock{--cps:18px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "إزاي أطلب من بوتيك أسيل؟", "acceptedAnswer": {"@type": "Answer", "text": "دوّري على المنتج بالاسم أو الكود، دوسي «أضف للسلة»، وبعدين افتحي السلة وابعتي طلبك على واتساب. هنرد عليكي نأكد الطلب وميعاد التوصيل."}}, {"@type": "Question", "name": "التوصيل بكام وبيوصل فين؟", "acceptedAnswer": {"@type": "Answer", "text": "التوصيل بـ ٤٠ جنيه لأقرب محطة مترو ليكي."}}, {"@type": "Question", "name": "في دفع من الموقع؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ، الموقع للطلب بس. الدفع بنتفق عليه معاكي على واتساب."}}, {"@type": "Question", "name": "يعني إيه كود المنتج؟", "acceptedAnswer": {"@type": "Answer", "text": "كل منتج عندنا له رقم اسمه الكود، زي 175 أو 191. لو شفتي كود في بوست على القناة، اكتبيه في خانة البحث وهيظهرلك المنتج على طول."}}, {"@type": "Question", "name": "عندكم بوكسات هدايا؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، عندنا بوكسات هدايا جاهزة، هتلاقيها في قسم «بوكسات وهدايا»."}}]}</script>
 </head>
 <body>
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="asilTicker">
+    <span>منتجات مختارة بعناية</span><span>بوكسات هدايا جاهزة</span><span>اطلبي على واتساب</span>
+  </div>
+</div>
+<div class="shead" id="asilShead">
+  <div class="shead-in"><a href="#top" aria-label="بوتيك أسيل"><span class="wordmark">BoutiQue aSiL</span></a></div>
+</div>
+
 <noscript><h2>بوتيك أسيل | Boutique Asil</h2><p>بوتيك أسيل (BoutiQue aSiL): ميكب، عناية بالبشرة والشعر والجسم، عطور وبادي سبلاش وبوكسات هدايا. اختاري بالاسم أو الكود واطلبي أونلاين على واتساب.</p><p>الأقسام: بوكسات وهدايا، عناية بالجسم، عطور وبادي سبلاش، بلاشر وهايلايتر، اي شادو، حواجب، عناية بالقدم، باليت ميكب، شفاه وتنت، عناية بالشعر، عناية بالبشرة، عناية بالفم، ايلاينر وكحل، إزالة الشعر، فرش وأدوات ميكب، فاونديشن وكونسيلر، ماسكرا ورموش، برايمر وبودرة، منظمات وشنط.</p></noscript>
 <header class="hero2">
   <div class="hero2-media">
@@ -733,6 +767,7 @@ const WA_NUMBER = '201019383063';
 const DELIVERY_FEE = 40;
 const ALL = 'الكل';
 const egp = n => n.toLocaleString('ar-EG');
+const fav = new Set((() => { try { return JSON.parse(localStorage.getItem('asil-favs-v1') || '[]'); } catch (e) { return []; } })());
 
 let PRODUCTS = [], CATEGORIES = [], catCounts = {};
 let cart = {};
@@ -952,6 +987,23 @@ function buildCard(p) {
       </div>`;
   if (p.n) card.insertBefore(buildGallery(p), card.firstChild);
   card.querySelector('.card-name').textContent = p.name;
+  const gw = card.querySelector('.gwrap');
+  if (gw) {
+    const wv = wasOf(p, vi);
+    if (wv) { const b = document.createElement('span'); b.className = 'card-badge'; b.textContent = 'SALE'; gw.appendChild(b); }
+    const f = document.createElement('button');
+    f.type = 'button';
+    f.className = 'card-fav' + (fav.has(String(p.code || p.id)) ? ' on' : '');
+    f.setAttribute('aria-label', 'احفظي المنتج');
+    f.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 7.6 4 4 0 0 1 19 10.7C19 15.6 12 20 12 20z"/></svg>';
+    f.onclick = ev => {
+      ev.stopPropagation();
+      const k = String(p.code || p.id);
+      if (fav.has(k)) { fav.delete(k); f.classList.remove('on'); } else { fav.add(k); f.classList.add('on'); }
+      try { localStorage.setItem('asil-favs-v1', JSON.stringify([...fav])); } catch (e) {}
+    };
+    gw.appendChild(f);
+  }
   card.classList.add('tap');
   card.addEventListener('click', e => { if (e.target.closest('.add-btn, select, .garrow, a')) return; openPdp(p); });
   // every card shows its own category line, straight from the product's cat field
@@ -1276,6 +1328,25 @@ document.addEventListener('click', e => {
   function sync(){ wa.classList.toggle('show', window.scrollY > 560); }
   window.addEventListener('scroll', sync, {passive:true});
   sync();
+})();
+</script>
+
+<script>
+(function(){
+  var t=document.getElementById('asilTicker');
+  if(t) t.innerHTML += t.innerHTML;
+  var h=document.getElementById('asilShead'); if(!h) return;
+  var tk=document.querySelector('.ticker');
+  function place(){ if(tk) h.style.top = tk.offsetHeight + 'px'; }
+  place(); window.addEventListener('resize', place, {passive:true});
+  var hero=document.querySelector('.hero2 h1.wordmark');
+  function show(v){ h.classList.toggle('on', v); }
+  if(hero && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ show(!es[0].isIntersecting); },{rootMargin:'-56px 0px 0px 0px',threshold:0}).observe(hero);
+  } else {
+    function upd(){ show(hero ? hero.getBoundingClientRect().bottom < 56 : window.scrollY > 200); }
+    window.addEventListener('scroll', upd, {passive:true}); upd();
+  }
 })();
 </script>
 </body>
