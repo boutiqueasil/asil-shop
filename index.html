@@ -339,6 +339,12 @@ section[id],div[id]{scroll-margin-top:104px}
 .card-fav{position:absolute;top:6px;inset-inline-start:6px;width:30px;height:30px;border-radius:50%;border:1px solid var(--hairline);background:rgba(255,255,255,.94);display:grid;place-items:center;color:#8B7A6C;z-index:2;padding:0;cursor:pointer}
 .card-fav.on{color:#C4737F;border-color:#E9C3C8}
 .card-fav svg{width:16px;height:16px}
+/* ==== card reveal on scroll (added 19 Dec) ==== */
+@media (prefers-reduced-motion: no-preference){
+  html.rv .card{opacity:0;transform:translateY(-18px);transition:opacity .5s ease-out var(--rv,0ms),transform .6s cubic-bezier(.22,.61,.36,1) var(--rv,0ms)}
+  html.rv .card.in{opacity:1;transform:none}
+  @media (max-width:600px){ html.rv .card{transform:translateY(-12px)} }
+}
 .card-foot .off{display:none}
 .card-foot .pblock{--cps:19px}
 @media(max-width:600px){.card-foot .pblock{--cps:18px}}
@@ -346,6 +352,7 @@ section[id],div[id]{scroll-margin-top:104px}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "إزاي أطلب من بوتيك أسيل؟", "acceptedAnswer": {"@type": "Answer", "text": "دوّري على المنتج بالاسم أو الكود، دوسي «أضف للسلة»، وبعدين افتحي السلة وابعتي طلبك على واتساب. هنرد عليكي نأكد الطلب وميعاد التوصيل."}}, {"@type": "Question", "name": "التوصيل بكام وبيوصل فين؟", "acceptedAnswer": {"@type": "Answer", "text": "التوصيل بـ ٤٠ جنيه لأقرب محطة مترو ليكي."}}, {"@type": "Question", "name": "في دفع من الموقع؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ، الموقع للطلب بس. الدفع بنتفق عليه معاكي على واتساب."}}, {"@type": "Question", "name": "يعني إيه كود المنتج؟", "acceptedAnswer": {"@type": "Answer", "text": "كل منتج عندنا له رقم اسمه الكود، زي 175 أو 191. لو شفتي كود في بوست على القناة، اكتبيه في خانة البحث وهيظهرلك المنتج على طول."}}, {"@type": "Question", "name": "عندكم بوكسات هدايا؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، عندنا بوكسات هدايا جاهزة، هتلاقيها في قسم «بوكسات وهدايا»."}}]}</script>
 </head>
 <body>
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className+=' rv';}catch(e){}</script>
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track" id="asilTicker">
     <span>منتجات مختارة بعناية</span><span>بوكسات هدايا جاهزة</span><span>اطلبي على واتساب</span>
@@ -1373,6 +1380,33 @@ document.addEventListener('click', e => {
       t.scrollTo({left:i*t.clientWidth*(rtl?-1:1),behavior:'smooth'});
     });
   },3200);
+})();
+</script>
+<script>
+(function(){
+  try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){ return; }
+  var seen=new WeakSet();
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{rootMargin:'0px 0px -6% 0px',threshold:0.01});
+  function cols(card){
+    var p=card.parentElement; if(!p) return 4;
+    var cs=getComputedStyle(p);
+    if(cs.display.indexOf('grid')>-1){ var n=cs.gridTemplateColumns.split(' ').filter(Boolean).length; if(n>0) return Math.min(n,6); }
+    var w=card.getBoundingClientRect().width, pw=p.getBoundingClientRect().width;
+    return w>0 ? Math.min(Math.max(Math.round(pw/w),1),6) : 4;
+  }
+  function scan(){
+    document.querySelectorAll('.card').forEach(function(c){
+      if(seen.has(c)) return; seen.add(c);
+      var p=c.parentElement, idx=p ? Array.prototype.indexOf.call(p.children,c) : 0;
+      c.style.setProperty('--rv',(idx % cols(c))*70+'ms');
+      io.observe(c);
+    });
+  }
+  scan();
+  var raf=0;
+  new MutationObserver(function(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; scan(); }); }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 <script src="chat.js?v=4" defer></script>
