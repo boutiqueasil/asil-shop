@@ -965,7 +965,7 @@ let IMGV = '';
 const vq = () => IMGV ? '?v=' + IMGV : '';
 const photoList = p => Array.from({ length: p.n || 0 }, (_, i) => i === 0 ? (p.ph || p.code) : `${p.ph || p.code}_${i + 1}`);
 function buildGallery(p, big) {
-  const ids = photoList(p), full = ids.map(i => `full/${i}.jpg${vq()}`);
+  const ids = photoList(p), thumbs = p.thumb ? Array.from({ length: p.n || 0 }, (_, i) => i === 0 ? p.thumb : `${p.thumb}_${i + 1}`) : ids, full = ids.map(i => `full/${i}.jpg${vq()}`);
   const wrap = document.createElement('div');
   wrap.className = 'gwrap';
   const track = document.createElement('div');
@@ -974,7 +974,7 @@ function buildGallery(p, big) {
     const im = document.createElement('img');
     im.className = 'thumb'; im.alt = ''; im.decoding = 'async';
     im.loading = i === 0 && big ? 'eager' : 'lazy';
-    im.src = big ? `full/${id}.jpg${vq()}` : `img/${id}.jpg${vq()}`;
+    im.src = big ? `full/${id}.jpg${vq()}` : `img/${thumbs[i]}.jpg${vq()}`;
     if (big) im.onclick = () => openLightbox(full, i);
     track.appendChild(im);
   });
