@@ -931,9 +931,12 @@ function setQty(key, qty) {
 
 function filtered() {
   const query = q.trim();
+  const nz = s => String(s).replace(/[\u00A0\u2060]/g, ' ');
+  const qq = nz(query).toLowerCase();
+  const qr = nz(query);
   return PRODUCTS.filter(p =>
     (cat === ALL || p.cat === cat) &&
-    (query === '' || p.name.toLowerCase().includes(query.toLowerCase()) || (p.ar || '').includes(query) || (p.code || '').includes(query)));
+    (query === '' || nz(p.name).toLowerCase().includes(qq) || nz(p.ar || '').includes(qr) || (p.code || '').includes(query)));
 }
 
 function renderChips() {
@@ -1333,6 +1336,12 @@ window.addEventListener('hashchange', () => {
 fetch('data.json?v=' + Date.now()).then(r => r.json()).then(data => {
   IMGV = data.v || '';
   PRODUCTS = data.products;
+  // Keep a number and its unit on the same line: no break between "30" and "مل".
+  const NU_UNITS = ['جرام','كجم','مجم','ملل','ملم','لتر','قطعة','قطعه','قطع','ألوان','الوان','عبوة','زجاجة','مل','جم','سم','لون'];
+  const NU_RE = new RegExp('([0-9\u0660-\u0669]+)(\\s*)(' + NU_UNITS.join('|') + ')', 'g');
+  const nuFix = t => typeof t === 'string' ? t.replace(NU_RE, (m, n, sp, u) => n + (sp ? '\u00A0' : '\u2060') + u) : t;
+  const nuDeep = v => Array.isArray(v) ? v.map(nuDeep) : (v && typeof v === 'object') ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, (k === 'img' || k === 'ph' || k === 'thumb' || k === 'href' || k === 'src') ? x : nuDeep(x)])) : nuFix(v);
+  PRODUCTS = nuDeep(PRODUCTS);
   CATEGORIES = data.categories;
   PRODUCTS.forEach(p => { catCounts[p.cat] = (catCounts[p.cat] || 0) + 1; });
   
