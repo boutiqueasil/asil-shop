@@ -92,6 +92,7 @@ ol.steps li:last-child { border-bottom: none; }
 @media (min-width: 768px) { .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; } }
 .card { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--hairline); border-radius: 12px; padding: 12px; background: var(--card); box-shadow: 0 1px 0 rgba(120,86,64,.03), 0 10px 24px -20px rgba(120,86,64,.45); content-visibility: auto; contain-intrinsic-size: auto 300px; }
 .card-name { font-weight: 700; font-size: 14px; line-height: 1.5; }
+.nu { white-space: nowrap; }
 .card-meta { color: var(--ink-2); font-size: 12px; min-height: 18px; }
 .card-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .pblock{display:block;min-width:0;flex:1 1 auto}.prow{display:block;margin-bottom:1px;line-height:1.2}.pline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-start}
@@ -857,6 +858,12 @@ const egp = n => n.toLocaleString('ar-EG');
 const fav = new Set((() => { try { return JSON.parse(localStorage.getItem('asil-favs-v1') || '[]'); } catch (e) { return []; } })());
 
 let PRODUCTS = [], CATEGORIES = [], catCounts = {};
+// Keep a number and its unit on the same line without changing the characters:
+// the plain space stays, only a nowrap span wraps the pair, so bidi order is untouched.
+const NU_UNITS = ['جرام','كجم','مجم','ملل','ملم','لتر','قطعة','قطعه','قطع','ألوان','الوان','عبوة','زجاجة','مل','جم','سم','لون'];
+const NU_RE = new RegExp('([0-9\u0660-\u0669]+)(\\s*)(' + NU_UNITS.join('|') + ')', 'g');
+const escHtml = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nuHtml = t => escHtml(t).replace(NU_RE, (m, n, sp, u) => '<span class="nu">' + n + sp + u + '</span>');
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem('asil-cart-v1') || '{}') || {}; } catch (e) { cart = {}; }
 let cat = ALL, q = '';
@@ -931,12 +938,9 @@ function setQty(key, qty) {
 
 function filtered() {
   const query = q.trim();
-  const nz = s => String(s).replace(/[\u00A0\u2060]/g, ' ');
-  const qq = nz(query).toLowerCase();
-  const qr = nz(query);
   return PRODUCTS.filter(p =>
     (cat === ALL || p.cat === cat) &&
-    (query === '' || nz(p.name).toLowerCase().includes(qq) || nz(p.ar || '').includes(qr) || (p.code || '').includes(query)));
+    (query === '' || p.name.toLowerCase().includes(query.toLowerCase()) || (p.ar || '').includes(query) || (p.code || '').includes(query)));
 }
 
 function renderChips() {
@@ -1076,7 +1080,7 @@ function buildCard(p) {
         ${p.nocode ? '' : `<span class="code">كود <bdi>${p.code}</bdi></span>`}
       </div>`;
   if (p.n) card.insertBefore(buildGallery(p), card.firstChild);
-  card.querySelector('.card-name').textContent = p.name;
+  card.querySelector('.card-name').innerHTML = nuHtml(p.name);
   const gw = card.querySelector('.gwrap');
   if (gw) {
     const wv = wasOf(p, vi);
@@ -1202,7 +1206,7 @@ function renderCart() {
         <button type="button" aria-label="زود الكمية" data-d="1">+</button>
       </div>
       <span class="line-total"><bdi>${egp(qty * price)}</bdi> ج</span>`;
-    row.querySelector('.line-name').textContent = p.name;
+    row.querySelector('.line-name').innerHTML = nuHtml(p.name);
     row.querySelector('.line-meta').textContent = (p.nocode ? (size || '') : `كود ${p.code}${size ? ` • ${size}` : ''}`);
     row.querySelectorAll('.qty button').forEach(b => {
       b.onclick = () => setQty(key, (cart[key] || 0) + Number(b.dataset.d));
@@ -1247,7 +1251,7 @@ function renderPdp() {
   const left = document.createElement('div');
   if (p.n) left.appendChild(buildGallery(p, true));
   const right = document.createElement('div');
-  const h = document.createElement('h1'); h.className = 'pdp-name'; h.textContent = p.name; right.appendChild(h);
+  const h = document.createElement('h1'); h.className = 'pdp-name'; h.innerHTML = nuHtml(p.name); right.appendChild(h);
   const pr = document.createElement('div'); pr.className = 'pdp-price';
   pr.innerHTML = askOf(p, vi) ? '' : `<bdi>${egp(priceOf(p, vi))}</bdi> جنيه` + (wasOf(p, vi) ? ` <span class="was" style="font-size:21px"><bdi>${egp(wasOf(p, vi).was)}</bdi></span> <span class="off" style="font-size:16px">خصم ${egp(wasOf(p, vi).pct)}٪</span>` : '');
   if (askOf(p, vi)) pr.textContent = 'السعر عند الطلب';
@@ -1267,7 +1271,7 @@ function renderPdp() {
   const desc = document.createElement('p'); desc.className = 'pdp-desc';
   if (p.desc) {
     const dp = document.createElement('p'); dp.className = 'pdp-desc desc-text';
-    p.desc.forEach((t, i) => { if (i) dp.appendChild(document.createElement('br')); dp.appendChild(document.createTextNode(t)); });
+    dp.innerHTML = p.desc.map(nuHtml).join('<br>');
     right.appendChild(dp);
   } else if (p.contents) {
     const l = document.createElement('div'); l.className = 'pdp-label'; l.textContent = 'محتويات البوكس'; right.appendChild(l);
@@ -1275,7 +1279,7 @@ function renderPdp() {
     p.contents.forEach(c => { const li = document.createElement('li'); li.textContent = c; ul.appendChild(li); });
     right.appendChild(ul);
   } else {
-  desc.textContent = [p.name, p.variants ? null : size, p.cat].filter(Boolean).join(' • ') + ` • كود ${p.code}`;
+  desc.innerHTML = nuHtml([p.name, p.variants ? null : size, p.cat].filter(Boolean).join(' • ') + ` • كود ${p.code}`);
   right.appendChild(desc);
   }
   const act = document.createElement('div'); act.className = 'pdp-actions';
@@ -1336,12 +1340,6 @@ window.addEventListener('hashchange', () => {
 fetch('data.json?v=' + Date.now()).then(r => r.json()).then(data => {
   IMGV = data.v || '';
   PRODUCTS = data.products;
-  // Keep a number and its unit on the same line: no break between "30" and "مل".
-  const NU_UNITS = ['جرام','كجم','مجم','ملل','ملم','لتر','قطعة','قطعه','قطع','ألوان','الوان','عبوة','زجاجة','مل','جم','سم','لون'];
-  const NU_RE = new RegExp('([0-9\u0660-\u0669]+)(\\s*)(' + NU_UNITS.join('|') + ')', 'g');
-  const nuFix = t => typeof t === 'string' ? t.replace(NU_RE, (m, n, sp, u) => n + (sp ? '\u00A0' : '\u2060') + u) : t;
-  const nuDeep = v => Array.isArray(v) ? v.map(nuDeep) : (v && typeof v === 'object') ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, (k === 'img' || k === 'ph' || k === 'thumb' || k === 'href' || k === 'src') ? x : nuDeep(x)])) : nuFix(v);
-  PRODUCTS = nuDeep(PRODUCTS);
   CATEGORIES = data.categories;
   PRODUCTS.forEach(p => { catCounts[p.cat] = (catCounts[p.cat] || 0) + 1; });
   
