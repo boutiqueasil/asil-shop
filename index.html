@@ -352,8 +352,6 @@ section[id],div[id]{scroll-margin-top:104px}
 /* ==== card badge + heart (added 19 Dec) ==== */
 .card .gwrap{position:relative}
 .card-badge{position:absolute;top:6px;inset-inline-end:6px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:20px;min-width:46px;padding:0 8px;background:var(--rose-soft);color:#9C4A57;font-size:10.5px;font-weight:700;line-height:1;letter-spacing:0;text-align:center;border-radius:999px;z-index:2;pointer-events:none}
-.card-tags{position:absolute;top:6px;inset-inline-end:6px;display:flex;align-items:center;gap:4px;z-index:2;pointer-events:none}
-.card-tags .card-badge{position:static;inset-inline-end:auto;top:auto}
 .card-fav{position:absolute;top:6px;inset-inline-start:6px;width:30px;height:30px;border-radius:50%;border:1px solid var(--hairline);background:rgba(255,255,255,.94);display:grid;place-items:center;color:#8B7A6C;z-index:2;padding:0;cursor:pointer}
 .card-fav.on{color:#C4737F;border-color:#E9C3C8}
 .card-fav svg{width:16px;height:16px}
@@ -366,7 +364,65 @@ section[id],div[id]{scroll-margin-top:104px}
 .card-foot .off{display:none}
 .card-foot .pblock{--cps:19px}
 @media(max-width:600px){.card-foot .pblock{--cps:18px}}
+/* === Variant pill: Original / Mirror === */
 .card .gwrap { position: relative; }
+.card-badge.variant{
+  position:absolute; top:9px; left:9px; right:auto; z-index:3;
+  display:inline-flex; align-items:center; gap:4px; direction:ltr;
+  height:26px; padding:0 11px 0 7px; border-radius:999px;
+  font-family:'Tajawal',system-ui,sans-serif;
+  font-size:12px; font-weight:800; line-height:1; letter-spacing:.35px;
+  text-transform:none; white-space:nowrap; pointer-events:none;
+  color:#1C1206;
+  background:linear-gradient(180deg,#FFF8DA 0%,#FCE7A6 24%,#F4D070 56%,#E2B046 86%,#D09B33 100%);
+  border:1.5px solid #C08E28;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255,251,231,.92),
+    inset 0 -2px 3px rgba(150,100,20,.26),
+    0 1px 2px rgba(90,60,10,.30),
+    0 0 3px rgba(255,232,168,1),
+    0 0 9px rgba(255,212,120,.95),
+    0 0 18px rgba(255,198,86,.70),
+    0 0 24px rgba(255,190,70,.42);
+}
+.card-badge.variant::after{
+  content:''; position:absolute; inset:2px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.42); pointer-events:none;
+}
+.card-badge.variant.mirror{
+  color:#2A1808;
+  background:linear-gradient(180deg,#FFF3E4 0%,#F7DABB 24%,#E8BE91 56%,#D09E68 86%,#BB8850 100%);
+  border-color:#A9743E;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255,246,236,.9),
+    inset 0 -2px 3px rgba(120,70,25,.22),
+    0 1px 2px rgba(80,45,15,.28),
+    0 0 4px rgba(245,205,165,.95),
+    0 0 12px rgba(226,170,120,.78),
+    0 0 24px rgba(210,150,95,.40);
+}
+.card-badge.variant .spk{
+  position:absolute; left:-10px; top:-13px; width:25px; height:25px;
+  transform:rotate(-10deg);
+  filter:drop-shadow(0 0 4px rgba(255,236,180,1)) drop-shadow(0 0 11px rgba(255,214,130,.95)) drop-shadow(0 0 22px rgba(255,196,90,.65)) drop-shadow(0 1px 1px rgba(140,95,20,.30));
+}
+.card-badge.variant.mirror .spk{
+  filter:drop-shadow(0 0 4px rgba(255,238,205,1)) drop-shadow(0 0 11px rgba(250,215,175,.95)) drop-shadow(0 0 22px rgba(235,175,120,.6)) drop-shadow(0 1px 1px rgba(120,75,30,.30));
+}
+.card-badge.variant .spk2{
+  position:absolute; left:-13px; top:9px; width:6px; height:6px; opacity:.95;
+  filter:drop-shadow(0 0 4px rgba(255,232,170,1)) drop-shadow(0 0 10px rgba(255,205,120,.8));
+}
+.card-badge.variant svg.cr{ width:14px; height:14px; display:block; flex:0 0 auto; }
+/* SALE moves out of the corner when a variant pill is present */
+.card-badge.sale-below{ top:auto; bottom:6px; }
+@media (max-width:480px){
+  .card-badge.variant{ height:23px; font-size:11px; letter-spacing:.25px; padding:0 9px 0 6px; }
+  .card-badge.variant svg.cr{ width:12px; height:12px; }
+  .card-badge.variant .spk{ width:19px; height:19px; left:-8px; top:-10px; }
+  .card-badge.variant .spk2{ width:5px; height:5px; left:-11px; top:7px; }
+  .card-badge.sale-below{ top:auto; bottom:5px; }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "إزاي أطلب من بوتيك أسيل؟", "acceptedAnswer": {"@type": "Answer", "text": "دوّري على المنتج بالاسم أو الكود، دوسي «أضف للسلة»، وبعدين افتحي السلة وابعتي طلبك على واتساب. هنرد عليكي نأكد الطلب وميعاد التوصيل."}}, {"@type": "Question", "name": "التوصيل بكام وبيوصل فين؟", "acceptedAnswer": {"@type": "Answer", "text": "التوصيل بـ ٤٠ جنيه لأقرب محطة مترو ليكي، وهدية تليق بيكي مع كل أوردر فوق ٨٠٠ جنيه."}}, {"@type": "Question", "name": "في دفع من الموقع؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ، الموقع للطلب بس. الدفع بنتفق عليه معاكي على واتساب."}}, {"@type": "Question", "name": "يعني إيه كود المنتج؟", "acceptedAnswer": {"@type": "Answer", "text": "كل منتج عندنا له رقم اسمه الكود، زي 175 أو 191. لو شفتي كود في بوست على القناة، اكتبيه في خانة البحث وهيظهرلك المنتج على طول."}}, {"@type": "Question", "name": "عندكم بوكسات هدايا؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، عندنا بوكسات هدايا جاهزة، هتلاقيها في قسم «بوكسات وهدايا»."}}]}</script>
 </head>
@@ -1029,13 +1085,17 @@ function buildCard(p) {
   if (gw) {
     const wv = wasOf(p, vi);
     const vk = (p.variants && p.variants[vi] && p.variants[vi].variant) || p.variant;
-    if (wv || vk === 'original') {
-      const tags = document.createElement('span');
-      tags.className = 'card-tags';
-      if (wv) { const b = document.createElement('span'); b.className = 'card-badge'; b.textContent = 'SALE'; tags.appendChild(b); }
-      if (vk === 'original') { const a = document.createElement('span'); a.className = 'card-badge'; a.textContent = 'أصلي'; tags.appendChild(a); }
-      gw.appendChild(tags);
+    if (vk) {
+      const vb = document.createElement('span');
+      vb.className = 'card-badge variant' + (vk === 'mirror' ? ' mirror' : '');
+      vb.innerHTML =
+        '<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.2c.95 6.35 4.5 9.9 10.85 10.85C16.5 13 12.95 16.55 12 22.9 11.05 16.55 7.5 13 1.15 12.05 7.5 11.1 11.05 7.55 12 1.2Z" fill="#FFF9E6"/><path d="M12 5.1c.6 4.05 2.85 6.3 6.9 6.9-4.05.6-6.3 2.85-6.9 6.9-.6-4.05-2.85-6.3-6.9-6.9 4.05-.6 6.3-2.85 6.9-6.9Z" fill="#FFE7A8"/></svg>'
+        + '<svg class="spk2" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .6c.5 3 2.4 4.9 5.4 5.4-3 .5-4.9 2.4-5.4 5.4C5.5 8.4 3.6 6.5.6 6 3.6 5.5 5.5 3.6 6 .6Z" fill="#FFF6DA"/></svg>'
+        + '<svg class="cr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 6.4 7.1 9.4 12 3.1l4.9 6.3 4.5-3-2.1 9.9H4.7L2.6 6.4Z" fill="#1C1206"/><rect x="4.4" y="18.2" width="15.2" height="2.5" rx=".6" fill="#1C1206"/></svg>'
+        + '<span>' + (vk === 'mirror' ? 'Mirror' : 'Original') + '</span>';
+      gw.appendChild(vb);
     }
+    if (wv) { const b = document.createElement('span'); b.className = 'card-badge' + (vk ? ' sale-below' : ''); b.textContent = 'SALE'; gw.appendChild(b); }
     const f = document.createElement('button');
     f.type = 'button';
     f.className = 'card-fav' + (fav.has(String(p.code || p.id)) ? ' on' : '');
