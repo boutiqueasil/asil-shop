@@ -1163,6 +1163,8 @@ function renderGrid() {
     return;
   }
   emptyBox.hidden = true;
+  const keepY = window.scrollY;
+  grid.style.minHeight = grid.offsetHeight + 'px';
   grid.innerHTML = '';
   const CHUNK = 24;
   let i = 0;
@@ -1171,7 +1173,9 @@ function renderGrid() {
     const end = Math.min(i + CHUNK, list.length);
     for (; i < end; i++) frag.appendChild(buildCard(list[i]));
     grid.appendChild(frag);
-    if (i < list.length) setTimeout(step, 0);
+    if (i < list.length) { setTimeout(step, 0); return; }
+    grid.style.minHeight = '';
+    if (Math.abs(window.scrollY - keepY) > 2) window.scrollTo(0, keepY);
   })();
 }
 
