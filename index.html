@@ -869,7 +869,7 @@ const escHtml = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;',
 const nuHtml = t => escHtml(t).replace(NU_RE, (m, n, sp, u) => '<span class="nu">' + n + sp + u + '</span>');
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem('asil-cart-v1') || '{}') || {}; } catch (e) { cart = {}; }
-let cat = ALL, q = '';
+let cat = new URLSearchParams(location.search).get('cat') || ALL, q = '';
 
 function saveCart() { try { localStorage.setItem('asil-cart-v1', JSON.stringify(cart)); } catch (e) {} }
 
